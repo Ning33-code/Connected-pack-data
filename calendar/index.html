@@ -545,7 +545,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
       data=normalizeActivityData(Object.assign({recs:[],cuts:[],camps:[],savedAt:''},window.__UAD_CALENDAR__));
       $('status').textContent='已载入客户发布版 · 只读';
       buildFilters();
-      var cutDates=data.cuts.map(function(c){return date(c.cut_date);}).filter(Boolean).sort(function(a,b){return a-b;}),published=cutDates.length?cutDates[cutDates.length-1]:new Date(data.savedAt);$('m-date').textContent=isNaN(published.getTime())?'已发布':(published.getFullYear()+'-'+String(published.getMonth()+1).padStart(2,'0')+'-'+String(published.getDate()).padStart(2,'0'));
+      var published=new Date(data.savedAt);$('m-date').textContent=isNaN(published.getTime())?'已发布':(published.getFullYear()+'-'+String(published.getMonth()+1).padStart(2,'0')+'-'+String(published.getDate()).padStart(2,'0'));
       render();
       return;
     }
