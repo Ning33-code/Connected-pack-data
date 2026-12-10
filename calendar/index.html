@@ -54,7 +54,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
 .refresh:hover{background:var(--red);border-color:var(--red)}
 .refresh-icon{font-size:15px;display:inline-block;vertical-align:-1px;margin-right:4px}
 .status-text{display:none}
-.guide{display:grid;grid-template-columns:minmax(330px,.8fr) minmax(560px,1.4fr);gap:10px;margin-bottom:10px}.guide-panel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:42px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#FAF9F7}.guide-title{font-size:11px;font-weight:850}.guide-item{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:10px}.guide-swatch{width:24px;height:10px;border-radius:3px;background:#F2C94C}.guide-swatch.pending{opacity:.62;border:1px dashed #746D66;background:repeating-linear-gradient(135deg,#F2C94C 0,#F2C94C 4px,#FFF4C7 4px,#FFF4C7 8px)}.guide-swatch.today{width:2px;height:17px;border-radius:0;background:rgba(244,0,9,.65)}.guide-panel:has(.routing-note){background:linear-gradient(135deg,#F7FBF9 0%,#F7FAFF 100%);border-color:#DCE7E2}.routing-note{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;font-size:13px;line-height:1.35;color:var(--ink)}.routing-note-item{display:flex;align-items:center;gap:8px;min-height:38px;padding:7px 10px;border:1px solid;border-radius:9px;font-weight:700;letter-spacing:.01em}.routing-note-item.wx{color:#075E48;background:#EEFAF5;border-color:#BDE8D6}.routing-note-item.ali{color:#0B5EC8;background:#EFF6FF;border-color:#C5DBFA}.routing-note-num{width:22px;height:22px;display:grid;place-items:center;flex:none;border-radius:50%;color:#fff;font-size:11px;font-style:normal;font-weight:900;background:#08A878}.routing-note-item.ali .routing-note-num{background:#1677FF}.routing-note-item strong{font-weight:900;color:inherit}
+.guide{display:grid;grid-template-columns:minmax(255px,.45fr) minmax(780px,1.8fr);gap:8px;margin-bottom:10px;overflow-x:auto}.guide-panel{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:42px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#FAF9F7}.guide-title{font-size:10px;font-weight:850}.guide-item{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:9px}.guide-swatch{width:22px;height:9px;border-radius:3px;background:#F2C94C}.guide-swatch.pending{opacity:.62;border:1px dashed #746D66;background:repeating-linear-gradient(135deg,#F2C94C 0,#F2C94C 4px,#FFF4C7 4px,#FFF4C7 8px)}.guide-swatch.today{width:2px;height:16px;border-radius:0;background:rgba(244,0,9,.65)}.guide-panel:has(.routing-note){background:linear-gradient(135deg,#F7FBF9 0%,#F7FAFF 100%);border-color:#DCE7E2}.routing-note{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:6px;width:100%;font-size:11px;line-height:1.15;color:var(--ink)}.routing-note-item{appearance:none;width:100%;display:flex;align-items:center;gap:7px;min-height:36px;padding:6px 9px;border:1px solid;border-radius:9px;font:700 11px/1.15 inherit;letter-spacing:0;white-space:nowrap;text-align:left;cursor:pointer}.routing-note-item.wx{color:#075E48;background:#EEFAF5;border-color:#BDE8D6}.routing-note-item.ali{color:#0B5EC8;background:#EFF6FF;border-color:#C5DBFA}.routing-note-item.active{box-shadow:0 0 0 2px currentColor inset}.routing-note-num{width:20px;height:20px;display:grid;place-items:center;flex:none;border-radius:50%;color:#fff;font-size:10px;font-style:normal;font-weight:900;background:#08A878}.routing-note-item.ali .routing-note-num{background:#1677FF}.routing-note-item strong{font-weight:900;color:inherit}
 .legend-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);overflow:hidden}
 .reading-key{margin-left:auto;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}.key-item{display:flex;align-items:center;gap:4px}.key-block{width:18px;height:8px;border-radius:2px;background:#D83A3A}.key-block.pending{opacity:.55;border:1px dashed #675C54;background-image:repeating-linear-gradient(135deg,#fff9 0,#fff9 4px,transparent 4px,transparent 8px)}
 .legend{display:flex;flex-wrap:nowrap;gap:7px 9px;padding:11px 0;min-width:0;overflow-x:auto;scrollbar-width:none}.legend::-webkit-scrollbar{display:none}
@@ -75,7 +75,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
 .label{width:220px;min-width:220px;padding:7px 11px;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
 .label-head{font-size:11px;font-weight:800;color:var(--muted);justify-content:center}
 .src{font-size:12px;font-weight:800;color:var(--red)}.sku{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.track{min-width:630px;flex:1;height:34px;position:relative;background:#fff}.track.has-alipay{height:62px}
+.track{min-width:630px;flex:1;height:34px;position:relative;background:#fff}.track.has-alipay{height:62px}.track.single-platform{height:34px}
 .month-track{height:26px;background:none}.month{position:absolute;top:0;height:26px;padding:5px 6px;border-right:1px solid var(--line);font-size:10px;color:var(--muted)}
 .seg{position:absolute;top:5px;height:24px;border-radius:3px;padding:0 6px;display:flex;align-items:center;font-size:10px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default;color:#302B27;min-width:2px}
 .seg.pending{opacity:.58;border:1px dashed rgba(65,57,50,.38);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.52) 0,rgba(255,255,255,.52) 6px,rgba(255,255,255,.08) 6px,rgba(255,255,255,.08) 12px)}
@@ -125,7 +125,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     <span id="status" class="status-text">正在读取团队数据…</span>
     <div class="guide">
       <div class="guide-panel"><span class="guide-title">时间轴</span><span class="guide-item"><i class="guide-swatch"></i>实色 · 已切码</span><span class="guide-item"><i class="guide-swatch pending"></i>虚色 · 待切计划</span><span class="guide-item"><i class="guide-swatch today"></i>今日</span></div>
-      <div class="guide-panel"><div class="routing-note"><span class="routing-note-item wx"><i class="routing-note-num">1</i><span><strong>微信扫码</strong>：微信 OCP 无品牌活动则指向 <strong>Honor Wall</strong></span></span><span class="routing-note-item ali"><i class="routing-note-num">2</i><span><strong>支付宝扫码</strong>：支付宝 OCP 无品牌活动则指向 <strong>TMALL 会员通</strong></span></span></div></div>
+      <div class="guide-panel"><div class="routing-note"><button type="button" class="routing-note-item wx" data-route-platform="wechat" aria-pressed="false"><i class="routing-note-num">1</i><span><strong>微信扫码</strong>：微信 OCP 无品牌活动则指向 <strong>Honor Wall</strong></span></button><button type="button" class="routing-note-item ali" data-route-platform="alipay" aria-pressed="false"><i class="routing-note-num">2</i><span><strong>支付宝扫码</strong>：支付宝 OCP 无品牌活动则指向 <strong>TMALL 会员通</strong></span></button></div></div>
     </div>
     <div class="legend-row">
       <div id="legend" class="legend"></div>
@@ -146,7 +146,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
   var CALENDAR_WINDOW=calendarWindow(new Date()),CALENDAR_VIEW_START=CALENDAR_WINDOW.start,CALENDAR_VIEW_END=CALENDAR_WINDOW.end,CALENDAR_VIEW_DAYS=CALENDAR_WINDOW.days,CALENDAR_MONTHS=CALENDAR_WINDOW.months,CALENDAR_MONTH_COUNT=CALENDAR_MONTHS.length;
   var data={recs:[],cuts:[],camps:[],savedAt:''};
   var dataScript=null;
-  var selectedBrand='',selectedCampaign='',collapsedBrands={};
+  var selectedBrand='',selectedCampaign='',selectedPlatform='',collapsedBrands={};
   var BRAND_DEFS=[
     {key:'Coke',label:'Coke',logo:'coke.png',color:'#F40009',aliases:['Coke']},
     {key:'Sprite',label:'Sprite',logo:'sprite.png',color:'#159447',aliases:['Sprite']},
@@ -156,6 +156,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     {key:'Qoo',label:'Qoo',logo:'qoo.png',color:'#63C8EA',aliases:['Qoo']},
     {key:'COSTA',label:'Costa',logo:'costa.png',color:'#7A1E38',aliases:['COSTA','Costa']},
     {key:'Chunyue',label:'Chun Yue',logo:'chun-yue.png',color:'#5A2B82',aliases:['Chunyue','Chun Yue']},
+    {key:'SDL',label:'水动乐',logo:'aquarius.png',color:'#2437A3',aliases:['SDL','水动乐','Aquarius']},
     {key:'YG',label:'YG',logo:'yg.png',color:'#F3A01D',aliases:['YG']},
     {key:'Smart',label:'醒目',logo:'smart.png',color:'#4C982E',aliases:['Smart','醒目']},
     {key:'SmartWater',label:'smartwater',logo:'smartwater.png',color:'#2F7FBA',aliases:['SmartWater','Smart Water','smartwater']},
@@ -299,7 +300,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
   function filtered(){
     var by=codeEvents(),q=$('q').value.trim().toLowerCase(),code=selectedCampaign||$('code').value;
     var srcs=Object.keys(by).filter(function(src){
-      var r=sourceRec(src),y=prodYear(src),sg=segments(src,by);
+      var r=sourceRec(src),y=prodYear(src),sg=segments(src,by).filter(function(x){return!selectedPlatform||x.platform===selectedPlatform;});
       if(!r||!y||!sg.length)return false;
       if(selectedBrand&&brandDef(r).key!==selectedBrand)return false;
       if(code&&!sg.some(function(x){return canonicalActivityCode(x.code)===code;}))return false;
@@ -469,13 +470,13 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
   }
   function render(){
     var f=filtered(),codes=new Set();
-    f.srcs.forEach(function(src){segments(src,f.by).forEach(function(x){codes.add(canonicalActivityCode(x.code));});});
+    f.srcs.forEach(function(src){segments(src,f.by).filter(function(x){return!selectedPlatform||x.platform===selectedPlatform;}).forEach(function(x){codes.add(canonicalActivityCode(x.code));});});
     var allBy=codeEvents(),allSources=Object.keys(allBy).filter(function(src){return sourceRec(src)&&prodYear(src)&&segments(src,allBy).length;});
     var allCodes=new Set();allSources.forEach(function(src){segments(src,allBy).forEach(function(x){allCodes.add(canonicalActivityCode(x.code));});});
     $('m-sku').textContent=allSources.length;$('m-code').textContent=Array.from(allCodes).filter(function(code){return code!==HONOR_WALL_CODE&&!aliHome(code);}).length;
     $('legend').innerHTML='<span class="legend-title">Campaign 色标</span>'+Array.from(codes).sort().map(function(c){return '<button type="button" class="legend-item'+(selectedCampaign===c?' active':'')+'" data-campaign="'+esc(c)+'" onclick="toggleCampaignFilter(\''+esc(c)+'\')"><i class="swatch" style="background:'+color(c)+'"></i>'+esc(c)+'</button>';}).join('');
-    $('clear-filter').disabled=!selectedBrand&&!selectedCampaign&&!$('q').value.trim()&&!$('code').value;
-    Array.prototype.forEach.call($('brand-nav').querySelectorAll('.brand-chip'),function(el){el.classList.toggle('active',el.dataset.brand===selectedBrand);});
+    $('clear-filter').disabled=!selectedBrand&&!selectedCampaign&&!selectedPlatform&&!$('q').value.trim()&&!$('code').value;
+    Array.prototype.forEach.call($('brand-nav').querySelectorAll('.brand-chip'),function(el){el.classList.toggle('active',el.dataset.brand===selectedBrand);});Array.prototype.forEach.call(document.querySelectorAll('[data-route-platform]'),function(btn){var active=(btn.dataset.routePlatform||'')===selectedPlatform;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
     var html='';
     var presentBrands=[];
     f.srcs.forEach(function(src){var r=sourceRec(src),def=brandDef(r);if(!presentBrands.some(function(x){return x.key===def.key;}))presentBrands.push(def);});
@@ -487,8 +488,8 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
       var logo=def.logo?'<img src="assets/brands/'+esc(def.logo)+'" alt="">':'<span>'+esc(def.label.slice(0,3))+'</span>';
       html+='<section class="group" style="--group-color:'+def.color+'"><header class="group-head can-collapse" onclick="toggleClientBrand(\''+esc(def.key)+'\')" title="点击'+(collapsed?'展开':'收起')+'"><span class="fold-arrow'+(collapsed?'':' open')+'">▶</span><span class="brand-badge brand-'+esc(def.key)+(def.logo?'':' text')+'">'+logo+'</span><span class="group-title">'+esc(def.label)+'</span><span class="group-count"><strong>'+list.length+'</strong> 个 SKU</span></header><div class="gantt" style="'+(collapsed?'display:none':'')+'">'+monthHeader();
       list.forEach(function(src){
-        var r=sourceRec(src),sg=segments(src,f.by),hasAlipay=sg.some(function(x){return x.platform===PLATFORM_ALIPAY;});
-        html+='<div class="gantt-row"><div class="label" title="'+esc((r.sku_info||''))+'"><span class="src">'+esc(src)+'</span><span class="sku">'+esc((r.sku_info||''))+'</span></div><div class="track'+(hasAlipay?' has-alipay':'')+'">';
+        var r=sourceRec(src),sg=segments(src,f.by).filter(function(x){return!selectedPlatform||x.platform===selectedPlatform;}),hasAlipay=!selectedPlatform&&sg.some(function(x){return x.platform===PLATFORM_ALIPAY;});
+        html+='<div class="gantt-row"><div class="label" title="'+esc((r.sku_info||''))+'"><span class="src">'+esc(src)+'</span><span class="sku">'+esc((r.sku_info||''))+'</span></div><div class="track'+(hasAlipay?' has-alipay':'')+(selectedPlatform?' single-platform':'')+'">';
         sg.filter(function(x){return x.platform===PLATFORM_WECHAT;}).forEach(function(x){html+='<span class="seg'+(x.pending?' pending':'')+'" data-code="'+esc(x.code)+'" data-start="'+esc(x.start)+'" data-end="'+esc(x.end)+'" data-pending="'+(x.pending?'1':'0')+'" data-fallback="'+(x.defaultFallback?'1':'0')+'" style="left:'+x.left.toFixed(3)+'%;width:'+x.width.toFixed(3)+'%;background-color:'+color(x.code)+';color:'+textColor(x.code)+'">'+esc(x.code)+'</span>';});
         sg.filter(function(x){return x.platform===PLATFORM_ALIPAY;}).forEach(function(x){html+='<span class="seg alipay'+(x.pending?' pending':'')+'" data-code="'+esc(x.code)+'" data-start="'+esc(x.start)+'" data-end="'+esc(x.end)+'" data-pending="'+(x.pending?'1':'0')+'" data-fallback="0" style="left:'+x.left.toFixed(3)+'%;width:'+x.width.toFixed(3)+'%;background-color:'+color(x.code)+'">支付宝 · '+esc(x.code)+'</span>';});
         var n=new Date(),midnight=new Date(n.getFullYear(),n.getMonth(),n.getDate());if(midnight>=CALENDAR_VIEW_START&&midnight<CALENDAR_VIEW_END){var d=Math.ceil((midnight-CALENDAR_VIEW_START)/864e5);html+='<i class="today-line" style="left:'+(d/CALENDAR_VIEW_DAYS*100)+'%"></i>';}
@@ -523,6 +524,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
   function resetFilters(){
     selectedBrand='';
     selectedCampaign='';
+    selectedPlatform='';
     $('q').value='';
     $('code').value='';
     collapsedBrands={};
@@ -559,6 +561,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
   $('code').addEventListener('change',function(){selectedCampaign=$('code').value;render();});
   $('clear-filter').onclick=function(){resetFilters();render();};
   $('refresh').onclick=function(){resetFilters();load();};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-route-platform]'),function(btn){btn.onclick=function(){var platform=btn.dataset.routePlatform||'',turningOff=selectedPlatform===platform;selectedPlatform=turningOff?'':platform;selectedCampaign='';$('code').value='';collapsedBrands={};render();};});
   $('export').onclick=exportExcel;
   load();
 })();

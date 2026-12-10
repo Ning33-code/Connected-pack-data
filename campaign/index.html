@@ -175,9 +175,9 @@
     let scorecardMeta=window.__UAD_SCORECARD_SNAPSHOT__||{campaigns:[]};
     try{const cached=JSON.parse(localStorage.getItem(scorecardCacheKey)||'null');if(cached&&Array.isArray(cached.campaigns)&&String(cached.fetchedAt||'')>String(scorecardMeta.fetchedAt||''))scorecardMeta=cached}catch(error){}
     let records=Array.isArray(scorecardMeta.campaigns)?scorecardMeta.campaigns:[];
-    const colors={Portfolio:'#cb0b25',CCTM:'#d30b22',Coke:'#d30b22',Sprite:'#15a163',Fanta:'#f47818',Schweppes:'#e7ad26',MM:'#ef7419',Qoo:'#f1ad11',COSTA:'#7a1e38',Chunyue:'#6e4299',YG:'#f3a01d',Smart:'#4c982e',SmartWater:'#2f7fba',IceDew:'#76bee0',ChunTea:'#92754a'};
-    const brandNames={Portfolio:'Portfolio',CCTM:'Coke',Coke:'Coke',Sprite:'Sprite',Fanta:'Fanta',Schweppes:'Schweppes',MM:'Minute Maid',Qoo:'Qoo',COSTA:'Costa',Chunyue:'Chun Yue',YG:'YG',Smart:'醒目',SmartWater:'smartwater',IceDew:'IceDew',ChunTea:'淳茶舍'};
-    const brandLogos={CCTM:'coke.png',Coke:'coke.png',Sprite:'sprite.png',Fanta:'fanta.png',Schweppes:'schweppes.png',MM:'minute-maid.png',Qoo:'qoo.png',COSTA:'costa.png',Chunyue:'chun-yue.png',YG:'yg.png',Smart:'smart.png',SmartWater:'smartwater.png',IceDew:'icedew.png',ChunTea:'chun-tea.png'};
+    const colors={Portfolio:'#cb0b25',CCTM:'#d30b22',Coke:'#d30b22',Sprite:'#15a163',Fanta:'#f47818',Schweppes:'#e7ad26',MM:'#ef7419',Qoo:'#f1ad11',COSTA:'#7a1e38',Chunyue:'#6e4299',SDL:'#2437a3',YG:'#f3a01d',Smart:'#4c982e',SmartWater:'#2f7fba',IceDew:'#76bee0',ChunTea:'#92754a'};
+    const brandNames={Portfolio:'Portfolio',CCTM:'Coke',Coke:'Coke',Sprite:'Sprite',Fanta:'Fanta',Schweppes:'Schweppes',MM:'Minute Maid',Qoo:'Qoo',COSTA:'Costa',Chunyue:'Chun Yue',SDL:'水动乐',YG:'YG',Smart:'醒目',SmartWater:'smartwater',IceDew:'IceDew',ChunTea:'淳茶舍'};
+    const brandLogos={CCTM:'coke.png',Coke:'coke.png',Sprite:'sprite.png',Fanta:'fanta.png',Schweppes:'schweppes.png',MM:'minute-maid.png',Qoo:'qoo.png',COSTA:'costa.png',Chunyue:'chun-yue.png',SDL:'aquarius.png',YG:'yg.png',Smart:'smart.png',SmartWater:'smartwater.png',IceDew:'icedew.png',ChunTea:'chun-tea.png'};
     const filterBrands=[
       {key:'Coke',label:'Coke',logo:'coke.png',color:'#F40009',matches:['CCTM','Coke']},
       {key:'Sprite',label:'Sprite',logo:'sprite.png',color:'#159447',matches:['Sprite']},
@@ -187,6 +187,7 @@
       {key:'Qoo',label:'Qoo',logo:'qoo.png',color:'#63C8EA',matches:['Qoo']},
       {key:'COSTA',label:'Costa',logo:'costa.png',color:'#7A1E38',matches:['COSTA','Costa']},
       {key:'Chunyue',label:'Chun Yue',logo:'chun-yue.png',color:'#5A2B82',matches:['Chunyue','Chun Yue']},
+      {key:'SDL',label:'水动乐',logo:'aquarius.png',color:'#2437A3',matches:['SDL','水动乐','Aquarius']},
       {key:'YG',label:'YG',logo:'yg.png',color:'#F3A01D',matches:['YG']},
       {key:'Smart',label:'醒目',logo:'smart.png',color:'#4C982E',matches:['Smart','醒目']},
       {key:'SmartWater',label:'smartwater',logo:'smartwater.png',color:'#2F7FBA',matches:['SmartWater','smartwater']},
@@ -206,7 +207,7 @@
     const formatTime=x=>{if(!x)return'—';const d=new Date(x);return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(d)};
     const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     let view='gantt', selectedBrand='', selectedKpi='', collapsedGroups={};
-    const brandOrder=['Portfolio','CCTM','Coke','Sprite','Fanta','Schweppes','MM','Qoo','COSTA','Chunyue','YG','Smart','SmartWater','IceDew','ChunTea'];
+    const brandOrder=['Portfolio','CCTM','Coke','Sprite','Fanta','Schweppes','MM','Qoo','COSTA','Chunyue','SDL','YG','Smart','SmartWater','IceDew','ChunTea'];
     function campaignBannerUrl(r){const id=String(r&&r.id||'').trim();return id&&id!=='2612PCNY'?'../assets/campaigns/'+encodeURIComponent(id)+'.png':''}
     function campaignArt(r){const src=campaignBannerUrl(r);return src?`<span class="campaign-art" role="img" aria-label="${escapeHTML(r.name)}活动图"><img src="${escapeHTML(src)}" width="86" height="46" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${escapeHTML(r.name)}活动图" onerror="this.closest('.campaign-art').classList.add('missing');this.remove()"></span>`:`<span class="campaign-art missing" aria-label="${escapeHTML(r.name)}活动图待补">活动图<br>待补</span>`}
     function filterBrandMatches(record,key){const def=filterBrands.find(b=>b.key===key);return Boolean(def&&def.matches.includes(record.brand));}

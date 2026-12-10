@@ -3,8 +3,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Connected Pack · 流量看板</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js"></script>
 <script>
 /*
 * Licensed to the Apache Software Foundation (ASF) under one
@@ -62,16 +60,20 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 /* 页面底色照抄 hub 实测的三层叠加：左上角琥珀光晕 + 右上角淡蓝光晕 + 对角暖白到冷白的底色，
    不是纯灰。小元素（表头、按钮hover）继续用 --bg 这个扁平色，渐变只用在整页画布上。 */
 body{font-family:var(--sans);background-color:var(--bg);background-image:radial-gradient(circle at 8% 0%,rgba(246,190,0,.1),rgba(0,0,0,0) 24%),radial-gradient(circle at 96% 4%,rgba(54,142,232,.09),rgba(0,0,0,0) 25%),linear-gradient(145deg,#FFFDF9 0%,#F7FAFF 55%,#F5FAF7 100%);color:var(--dark);font-size:13px;line-height:1.5;padding-bottom:50px}
-.hdr{color:#fff;background:linear-gradient(112deg,#b70f1e 0%,#ed2938 43%,#f7941e 76%,#f6be00 100%);border-radius:20px;min-height:156px;display:flex;align-items:center;position:relative;overflow:hidden;box-shadow:0 22px 48px #be1b2630;margin-bottom:18px}
-.hdr:before{content:"";position:absolute;top:-140%;right:-3%;width:350px;height:350px;border:1px solid #ffffff2b;border-radius:50%;box-shadow:0 0 0 44px #ffffff0b,0 0 0 90px #ffffff06}
-.hdr-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:27px 36px}
-.hdr .ocp-logo{width:158px;height:auto;display:block;margin-bottom:10px}
-.hdr h1{font-size:30px;font-weight:850;line-height:1.08;letter-spacing:-.55px}
-.hdr .sub{font-size:13px;color:#FFFFFFD9;margin-top:8px}
-.hdr .bottle-mark{position:absolute;right:6.5%;bottom:-16px;z-index:1;line-height:0;opacity:.96;pointer-events:none}
-.hdr .bottle-mark img{height:170px;width:auto;max-width:none;display:block}
-.wrap{max-width:1540px;margin:0 auto;padding:22px 28px 44px}
-.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.summary-shell{background:#fff;border-radius:12px;box-shadow:0 7px 28px rgba(31,25,20,.06);overflow:hidden;margin-bottom:12px}
+.hdr{color:#fff;background:#090909;border-radius:12px 12px 0 0;min-height:124px;display:flex;align-items:center;gap:18px;padding:21px 28px;position:relative;overflow:hidden;margin:0}
+.hdr:before{content:"";position:absolute;right:-55px;top:-82px;width:250px;height:250px;border:38px solid rgba(244,0,9,.23);border-radius:50%}
+.hdr-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.hdr .hero-mark{width:36px;height:36px;border:2px solid #F40009;border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px;flex:none;position:relative;z-index:3}.hdr .hero-mark i{background:#F40009;border-radius:1px}.hdr .hero-mark i:last-child{background:transparent}
+.hdr .ocp-logo{position:absolute;right:24px;top:18px;width:175px;height:auto;display:block;margin:0;z-index:3}
+.hdr .eyebrow{font-size:11px;letter-spacing:1.45px;color:#FF6A70;font-weight:850;margin-bottom:6px}
+.hdr h1{font-size:29px;font-weight:900;line-height:1.12;letter-spacing:-.45px}
+.hdr .sub{font-size:13px;color:#D2CDCA;margin-top:8px}
+.hdr .bottle-mark{position:absolute;right:17.5%;bottom:-17px;z-index:1;line-height:0;opacity:.96;pointer-events:none}
+.hdr .bottle-mark img{height:158px;width:auto;max-width:none;display:block}
+.hdr .uad-credit{position:absolute;right:22px;bottom:14px;z-index:3;color:#fff;border:1px solid rgba(255,255,255,.72);border-radius:99px;padding:5px 12px;font-size:10px;font-weight:800;letter-spacing:.65px;background:rgba(0,0,0,.28)}
+.wrap{max-width:1540px;margin:0 auto;padding:10px 12px 32px}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:8px 12px}
 .toolbar label{font-size:12px;color:var(--muted);font-weight:500}
 select,.btn{font-family:var(--sans);font-size:12px;border:1px solid var(--line);background:#fff;color:var(--dark);border-radius:7px;padding:7px 12px;cursor:pointer;outline:none}
 select:focus{border-color:var(--red)}
@@ -81,15 +83,15 @@ select:focus{border-color:var(--red)}
 .btn.on{background:var(--red);color:#fff;border-color:var(--red)}
 .btn-d{background:var(--dark);color:#fff;border-color:var(--dark)}
 .spacer{margin-left:auto}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:18px}
-.kpi{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow-sm)}
-.kpi.hl{background:var(--dark);border-color:var(--dark)}
-.kpi.hl .lab{color:#B9B9C2}.kpi.hl .num{color:#fff}
-.kpi .lab{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.15px;margin-bottom:6px}
-.kpi .num{font-size:25px;font-weight:850;color:var(--red);line-height:1;letter-spacing:-0.5px;font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;margin:0 12px 12px;border:1px solid var(--line)}
+.kpi{background:var(--card);border:0;border-right:1px solid var(--line);border-radius:0;padding:9px 13px;box-shadow:none;min-width:0}.kpi:last-child{border-right:0}
+.kpi.hl{background:#fff;border-color:var(--line)}
+.kpi.hl .lab{color:var(--muted)}.kpi.hl .num{color:var(--dark)}
+.kpi .lab{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.15px;margin-bottom:4px}
+.kpi .num{font-size:22px;font-weight:850;color:var(--red);line-height:1;letter-spacing:-0.5px;font-variant-numeric:tabular-nums}
 .kpi .num.dark{color:var(--dark)}
 .kpi .u{font-size:12px;color:var(--hint);font-weight:500;margin-left:2px}
-.kpi .note{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--dark);line-height:1.4}
+.kpi .note{margin-top:5px;padding-top:5px;border-top:1px solid var(--line);font-size:10.5px;font-weight:700;color:var(--dark);line-height:1.35}
 .kpi .note b{color:var(--red);font-weight:850}
 .card{background:var(--card);border:1px solid var(--card-line);border-radius:16px;box-shadow:var(--shadow);margin-bottom:18px}
 .card-h{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap;gap:8px;position:relative}
@@ -173,9 +175,9 @@ td.lead.pos{color:var(--good)}td.lead.neg{color:var(--red)}
 .transition-foot{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:10px 18px 12px;color:var(--hint);font-size:10px;font-style:italic}
 .transition-foot .brand-detail{text-align:left;color:#7D838D}
 /* ---------- 数据管理面板（对齐 crmhub 的 admin-panel 规格） ---------- */
-.admin-backdrop{position:fixed;inset:0;z-index:100;background:rgba(19,27,36,.52);display:none;align-items:center;justify-content:center;padding:22px}
+.admin-backdrop{position:fixed;inset:0;z-index:100;background:rgba(19,27,36,.52);display:none;align-items:flex-start;justify-content:center;padding:18px 22px;overflow-y:auto;overscroll-behavior:contain}
 .admin-backdrop.on{display:flex}
-.admin-panel{background:#F6F8FA;border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.26);width:100%;max-width:1500px;max-height:calc(100vh - 44px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+.admin-panel{background:#F6F8FA;border-radius:20px;box-shadow:0 30px 90px rgba(0,0,0,.26);width:100%;max-width:1500px;max-height:calc(100vh - 36px);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
 .admin-panel>header{background:linear-gradient(112deg,#b70f1e,#ed2938 55%,#f7941e);color:#fff;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .admin-panel>header p{font-size:8px;letter-spacing:1.5px}
 .admin-panel>header h2{font-size:20px;font-weight:800;margin-top:2px;letter-spacing:-.2px}
@@ -249,22 +251,23 @@ td.lead.pos{color:var(--good)}td.lead.neg{color:var(--red)}
 @media(max-width:980px){.charts{grid-template-columns:1fr}}
 #mau-table{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media(max-width:820px){
-  .wrap{padding:14px 12px}
-  .hdr{min-height:142px;border-radius:16px}
-  .hdr-copy{padding:24px}
-  .hdr h1{font-size:24px}
+  .wrap{padding:10px 8px}
+  .hdr{min-height:118px;border-radius:12px 12px 0 0}
+  .hdr-copy{padding:0}
+  .hdr h1{font-size:22px}
   .hdr .ocp-logo{width:130px}
   .hdr .bottle-mark{display:none}
-  .kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
-  .kpi{padding:13px 14px}.kpi .num{font-size:22px}
+  .hdr .uad-credit{display:none}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0;margin:0 10px 10px}
+  .kpi{padding:9px 11px}.kpi .num{font-size:22px}
   .card-h{padding:11px 14px}.card-h .note{flex-basis:100%}
-  .toolbar{gap:7px;margin-bottom:12px}
+  .toolbar{gap:7px;margin:0}
   .chart-card{padding:12px}.chart-card .ch{height:270px}
   .transition-title h2{font-size:15px}
 }
 @media(max-width:600px){
   .wrap{padding:12px 10px}
-  .kpis{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .kpis{grid-template-columns:1fr 1fr;gap:0;margin:0 8px 8px}
   .kpi{padding:11px 12px;min-width:0}
   .kpi .num{font-size:18px}.kpi .lab{font-size:10px;margin-bottom:4px}.kpi .u{font-size:11px}
   .hdr h1{font-size:14px}.hdr .dot{width:26px;height:26px;font-size:13px}
@@ -305,25 +308,29 @@ details summary::before{content:'▸ ';color:var(--red)}details[open] summary::b
 <body>
 <div id="toast" class="">已导出可分享看板（含数据·离线可用）</div>
 <div class="wrap">
+  <section class="summary-shell">
   <header class="hdr">
+    <span class="hero-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <div class="hdr-copy">
-      <img class="ocp-logo" src="assets/ocp-logo-white.png" alt="可口可乐吧">
-      <h1>2026 OCP Connected Pack Traffic</h1>
-      <div class="sub" data-lk="appSub">Connected Pack ＝ 瓶身码 ＋ UTC 盖内码</div>
+      <div class="eyebrow">CLIENT REPORT · READ ONLY</div>
+      <h1>Connected Pack · Traffic Dashboard</h1>
+      <div class="sub" data-lk="appSub">让每一瓶产品，都成为连接消费者数字体验的入口。</div>
     </div>
-    <div class="bottle-mark" aria-hidden="true"><img src="assets/coke-bottle.png" alt=""></div>
+    <img class="ocp-logo" src="../assets/coke-bar-logo-red-white.png" alt="可口可乐吧">
+    <div class="bottle-mark" aria-hidden="true"><img src="assets/coke-bottle-reference.png" alt=""></div>
+    <span class="uad-credit">By UAD</span>
   </header>
-  <div id="cdn-warn" class="warn">⚠ 图表库未能加载（断网或被网络拦截）。数据表仍可用；联网后刷新即可出图。</div>
 
   <div class="toolbar">
     <label>期次</label>
     <select id="period-sel" onchange="switchPeriod(this.value)"></select>
     <span class="spacer"></span>
-    <button class="btn btn-r view-available" id="pptx-btn" onclick="exportEditablePPTX()">⇩ 下载可编辑PPTX</button>
     <button class="btn btn-d edit-only" onclick="adminOpen()">⚙ 数据管理</button>
   </div>
 
   <div class="kpis" id="kpis"></div>
+  </section>
+  <div id="cdn-warn" class="warn">⚠ 图表库未能加载（断网或被网络拦截）。数据表仍可用；联网后刷新即可出图。</div>
 
   <!-- 瓶身码 -->
   <div class="card" id="card-bottle">
@@ -525,12 +532,12 @@ details summary::before{content:'▸ ';color:var(--red)}details[open] summary::b
   </div>
 </div>
 
-<script src="data.js"></script>
+<script src="data.js?v=20261210c"></script>
 <script src="data-model.js"></script>
 <script>
 // ---------- default labels (所有可编辑文案) ----------
 const DEFAULT_LABELS={
-  appSub:'Connected Pack ＝ 瓶身码 ＋ UTC 盖内码',
+  appSub:'让每一瓶产品，都成为连接消费者数字体验的入口。',
   kpi_period:'当前期次',kpi_total:'Connected Pack 总流量',kpi_cppv:'瓶身码整体流量',kpi_utc:'UTC 累计扫盖次数',kpi_share:'瓶身码整体流量占比',kpi_lead:'瓶身码互动率',
   card_b_title:'瓶身码活动',card_b_note:'手动填入瓶身码 & 其他渠道的 PV / UV，右侧 % 自动更新',
   card_u_title:'UTC 活动',card_u_note:'手动填入累计扫盖次数、人数',
@@ -605,9 +612,14 @@ function ensureModel(s){
   if(s.transitionNote==null)s.transitionNote='2026年8月 · SKU% / Volume% · 汇报口径';
   return s;
 }
-// 本地打开(file://或localhost)=可编辑；网址(github.io)打开=只读
-var EDIT_MODE=(typeof location!=='undefined')&&(location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1');
-VIEW_ONLY=(typeof window!=='undefined'&&window.__CP_VIEWONLY__)?true:!EDIT_MODE;
+// 本地预览可编辑；同域嵌入 UAD 时也可编辑，但所有云端操作仍需 UAD 登录令牌。
+var CLIENT_REPORT=(typeof location!=='undefined')&&new URLSearchParams(location.search).get('client')==='1';
+var INTERNAL_EMBEDDED=(function(){
+  try{return !CLIENT_REPORT&&new URLSearchParams(location.search).get('embedded')==='1'&&window.parent!==window&&window.parent.location.origin===location.origin;}
+  catch(e){return false;}
+})();
+var EDIT_MODE=(typeof location!=='undefined')&&(location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'||INTERNAL_EMBEDDED);
+VIEW_ONLY=CLIENT_REPORT||((typeof window!=='undefined'&&window.__CP_VIEWONLY__)?true:!EDIT_MODE);
 function pickInit(){
   if(typeof window!=='undefined'&&window.__CP_EMBED__)return window.__CP_EMBED__;
   // 两种模式都优先用已发布的 data.js（线上真源），避免本机旧草稿盖住最新数据
@@ -666,9 +678,10 @@ function getSortedActs(acts, table){
     return (va-vb)*sortDir;
   });
 }
-const L=k=>(state&&state.labels&&state.labels[k]!==undefined)?state.labels[k]:DEFAULT_LABELS[k];
+const REPORT_SUBTITLE='让每一瓶产品，都成为连接消费者数字体验的入口。';
+const L=k=>k==='appSub'?REPORT_SUBTITLE:((state&&state.labels&&state.labels[k]!==undefined)?state.labels[k]:DEFAULT_LABELS[k]);
 const curP=()=>state.periods[state.cur];
-const BACT=()=>state.activities.filter(a=>a.type!=='utc'&&a.code!=='2612PCNY');
+const BACT=()=>state.activities.filter(a=>a.type!=='utc'&&!(VIEW_ONLY&&a.code==='2612PCNY'));
 const UACT=()=>state.activities.filter(a=>a.type==='utc');
 const num=v=>(v===null||v===undefined||v==='')?null:(isNaN(+v)?null:+v);
 const RED='#EF242C',GOLD='#E69A37',GRY='#B9C0C8';
@@ -1308,9 +1321,10 @@ function normPeriod(v){
   if(typeof v==='number'){var dt=new Date(Math.round((v-25569)*86400000));return dt.getUTCFullYear()+'-'+String(dt.getUTCMonth()+1).padStart(2,'0')+'-'+String(dt.getUTCDate()).padStart(2,'0');}
   var s=String(v==null?'':v).trim().replace(/\//g,'-');var m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);return m?m[1]+'-'+m[2].padStart(2,'0')+'-'+m[3].padStart(2,'0'):s;
 }
-function importExcel(inp){
+function loadExternalScript(src){return new Promise(function(resolve,reject){var current=document.querySelector('script[data-dynamic-src="'+src+'"]');if(current){if(current.dataset.ready==='1')resolve();else{current.addEventListener('load',resolve,{once:true});current.addEventListener('error',reject,{once:true});}return;}var script=document.createElement('script');script.src=src;script.async=true;script.dataset.dynamicSrc=src;script.onload=function(){script.dataset.ready='1';resolve();};script.onerror=reject;document.head.appendChild(script);});}
+async function importExcel(inp){
   var f=inp.files[0];if(!f)return;
-  if(typeof XLSX==='undefined'){toast('Excel 库未加载，请联网后重试');inp.value='';return;}
+  if(typeof XLSX==='undefined'){try{toast('正在载入 Excel 组件…');await loadExternalScript('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js');}catch(error){toast('Excel 组件加载失败，请联网后重试');inp.value='';return;}}
   var rd=new FileReader();
   rd.onload=function(e){
     try{
@@ -1390,8 +1404,6 @@ function applyViewOnly(){
   if(!VIEW_ONLY)return;
   document.querySelectorAll('.edit-only').forEach(el=>el.style.display='none');
   document.querySelectorAll('.btn:not(.view-available)').forEach(el=>el.style.display='none');
-  const sub=document.querySelector('.hdr .sub');const current=curP();
-  if(sub)sub.textContent='只读快照 · 数据截至 '+(current?current.date:'')+'（本页仅供查看，不可编辑）';
 }
 function exportShare(){
   var html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
@@ -1400,52 +1412,9 @@ function exportShare(){
   html=html.replace(marker,function(){return 'window.__CP_EMBED__='+js+';window.__CP_VIEWONLY__=true;\n'+marker;});
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download='流量看板_'+curP().date+'_只读.html';a.click();toast('已导出可分享看板（含数据·离线可用）');
 }
-// ---------- 一键发布到 GitHub（仅本地编辑模式可用）----------
-function b64utf8(s){return btoa(unescape(encodeURIComponent(s)));}
-function ghToken(){try{return localStorage.getItem('cp_gh_token')||'';}catch(e){return '';}}
-function setToken(){
-  var cur=ghToken();
-  var t=prompt('粘贴你的 GitHub 发布令牌（token）。\n只保存在这台电脑上，不会写进网页、也不会上传。\n留空并确定＝清除已保存的令牌。', cur);
-  if(t===null)return;
-  t=t.trim();
-  try{localStorage.setItem('cp_gh_token',t);}catch(e){}
-  toast(t?'令牌已保存到本机':'令牌已清除');
-}
-function publish(){
-  if(VIEW_ONLY){toast('只读模式不能发布');return;}
-  var token=ghToken();
-  if(!token){ if(confirm('还没设置发布令牌。现在设置？')) setToken(); return; }
-  var btn=document.getElementById('pub-btn');
-  if(btn){btn.disabled=true;btn.dataset.old=btn.textContent;btn.textContent='发布中…';}
-  var api='https://api.github.com/repos/'+CP_REPO.owner+'/'+CP_REPO.repo+'/contents/'+encodeURIComponent(CP_REPO.path);
-  var hdr={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
-  var content='window.__CP_DATA__ = '+JSON.stringify(state)+';\n';
-  var msg='update data '+((curP()&&curP().date)||'')+' '+new Date().toISOString().slice(0,16).replace('T',' ');
-  function done(ok,extra){ if(btn){btn.disabled=false;btn.textContent=btn.dataset.old||'🚀 发布上线';}
-    if(ok){toast('已发布！约 1 分钟后客户刷新即最新');try{save();}catch(e){}} else {alert('发布失败：'+extra);} }
-  fetch(api+'?ref='+CP_REPO.branch,{headers:hdr}).then(function(g){
-    if(g.status===200)return g.json().then(function(j){return j.sha;});
-    if(g.status===404)return null;
-    return g.text().then(function(t){throw new Error('读取线上文件出错 '+g.status+'：'+t);});
-  }).then(function(sha){
-    var body={message:msg,content:b64utf8(content),branch:CP_REPO.branch};
-    if(sha)body.sha=sha;
-    return fetch(api,{method:'PUT',headers:hdr,body:JSON.stringify(body)});
-  }).then(function(p){
-    if(p.status===200||p.status===201){done(true);}
-    else{p.text().then(function(t){done(false,p.status+' '+t);});}
-  }).catch(function(e){done(false,e.message);});
-}
-function loadLive(){
-  if(VIEW_ONLY)return;
-  var url='https://raw.githubusercontent.com/'+CP_REPO.owner+'/'+CP_REPO.repo+'/'+CP_REPO.branch+'/'+CP_REPO.path+'?t='+Date.now();
-  fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(txt){
-    var s=txt.replace(/^[\s\S]*?__CP_DATA__\s*=\s*/,'').replace(/;\s*$/,'');
-    var obj=JSON.parse(s);
-    if(!confirm('用线上已发布的数据，覆盖当前正在编辑的内容？')) return;
-    state=ensureModel(obj);state.cur=state.periods.length-1;save();renderAll();toast('已载入线上最新数据');
-  }).catch(function(e){alert('载入线上数据失败：'+e.message);});
-}
+// GitHub 发布只允许通过 UAD 后端完成；浏览器不再读取或保存 GitHub token。
+function publish(){toast('请在“数据管理”中使用“发布客户版”');}
+function loadLive(){toast('客户版只读数据由 GitHub Pages 提供');}
 function exportPDF(){
   // 展开数据源等折叠块，确保数据源表进入 PDF
   try{document.querySelectorAll('details').forEach(function(d){d.open=true;});}catch(e){}
@@ -1527,7 +1496,7 @@ function toast(m){const t=document.getElementById('toast');t.textContent=m;t.cla
 
 </script>
 <script src="governance.js"></script>
-<script src="internal-page.js"></script>
+<script src="internal-page.js?v=20261210c"></script>
 <script>
 // ---------- init ----------
 initCharts();
@@ -1536,5 +1505,4 @@ setScale(scaleMode);
 </script>
 
 
-<script src="./pptx-export-v2.js"></script>
 </body></html>
