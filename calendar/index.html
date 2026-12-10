@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Connected Pack · Campaign Calendar</title>
+<title>Connected Pack · SKU Calendar</title>
 <script src="vendor/exceljs.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -16,22 +16,21 @@ body{font-family:var(--sans);background:var(--canvas);color:var(--ink);font-size
 button,input,select{font:inherit}
 .export-btn{height:34px;border:1px solid var(--red);background:#fff;color:var(--red);border-radius:6px;padding:0 13px;cursor:pointer;font-size:11px;font-weight:800;white-space:nowrap}
 .export-btn:hover{background:var(--red);color:#fff}.export-btn:disabled{opacity:.55;cursor:wait}
-.top-rule{height:5px;background:var(--red)}
-.shell{max-width:1540px;margin:0 auto;padding:26px 28px 48px}
-.hero{background:#090909;color:#fff;border-radius:12px 12px 0 0;padding:27px 30px;min-height:160px;display:flex;align-items:center;gap:18px;position:relative;overflow:hidden}
+.top-rule{display:none}.shell{max-width:1540px;margin:0 auto;padding:10px 12px 32px}
+.hero{background:#090909;color:#fff;border-radius:12px 12px 0 0;padding:21px 28px;min-height:124px;display:flex;align-items:center;gap:18px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;right:-55px;top:-82px;width:250px;height:250px;border:38px solid rgba(244,0,9,.23);border-radius:50%}
 .mark{width:36px;height:36px;border:2px solid var(--red);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:6px;flex:none;position:relative;z-index:3}
 .mark i{background:var(--red);border-radius:1px}.mark i:last-child{background:transparent}
 .hero-copy{min-width:0;position:relative;z-index:3}.eyebrow{font-size:11px;letter-spacing:1.45px;color:#FF6A70;font-weight:850;margin-bottom:6px}
 h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13px;color:#D2CDCA;margin-top:8px}
-.hero-brand-logo{position:absolute;right:24px;top:22px;width:190px;height:auto;object-fit:contain;z-index:3}
-.hero-double-bottle{position:absolute;right:17.5%;bottom:-17px;height:190px;width:auto;z-index:2;opacity:.96;pointer-events:none}
-.uad-credit{position:absolute;right:22px;bottom:18px;z-index:3;color:#fff;border:1px solid rgba(255,255,255,.72);border-radius:99px;padding:6px 13px;font-size:11px;font-weight:800;letter-spacing:.65px;background:rgba(0,0,0,.28)}
-.panel{background:var(--paper);border-radius:0 0 12px 12px;box-shadow:var(--shadow);padding:18px 20px 24px}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));border:1px solid var(--line);margin-bottom:16px}
-.metric{padding:13px 16px;border-right:1px solid var(--line);display:grid;grid-template-rows:18px 32px 18px;align-items:center}.metric:last-child{border-right:0}
-.metric-label{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.15px}
-.metric-val{font-size:25px;font-weight:850;line-height:1;font-variant-numeric:tabular-nums}.metric-val.red{color:var(--red)}.metric-sub{font-size:12px;color:var(--hint);line-height:18px}
+.hero-brand-logo{position:absolute;right:24px;top:18px;width:175px;height:auto;object-fit:contain;z-index:3}
+.hero-double-bottle{position:absolute;right:17.5%;bottom:-17px;height:158px;width:auto;z-index:2;opacity:.96;pointer-events:none}
+.uad-credit{position:absolute;right:22px;bottom:14px;z-index:3;color:#fff;border:1px solid rgba(255,255,255,.72);border-radius:99px;padding:5px 12px;font-size:10px;font-weight:800;letter-spacing:.65px;background:rgba(0,0,0,.28)}
+.panel{background:var(--paper);border-radius:0 0 12px 12px;box-shadow:var(--shadow);padding:10px 12px 18px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));border:1px solid var(--line);margin-bottom:9px}
+.metric{padding:8px 13px;border-right:1px solid var(--line);display:grid;grid-template-rows:15px 27px 15px;align-items:center}.metric:last-child{border-right:0}
+.metric-label{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.15px}
+.metric-val{font-size:22px;font-weight:850;line-height:1;font-variant-numeric:tabular-nums}.metric-val.red{color:var(--red)}.metric-sub{font-size:10px;color:var(--hint);line-height:15px}
 .brand-nav-wrap{margin-bottom:14px;padding:13px 14px 11px;border:1px solid var(--line);border-radius:9px;background:#FAF9F7;overflow-x:auto}
 .brand-nav-head{display:flex;align-items:center;margin-bottom:10px}.brand-nav-title{font-size:13px;font-weight:850}
 .brand-nav{display:grid;grid-template-columns:repeat(14,minmax(58px,1fr));gap:clamp(5px,.55vw,10px);min-width:980px}
@@ -59,7 +58,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
 .legend-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);overflow:hidden}
 .reading-key{margin-left:auto;display:flex;align-items:center;gap:9px;color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}.key-item{display:flex;align-items:center;gap:4px}.key-block{width:18px;height:8px;border-radius:2px;background:#D83A3A}.key-block.pending{opacity:.55;border:1px dashed #675C54;background-image:repeating-linear-gradient(135deg,#fff9 0,#fff9 4px,transparent 4px,transparent 8px)}
 .legend{display:flex;flex-wrap:nowrap;gap:7px 9px;padding:11px 0;min-width:0;overflow-x:auto;scrollbar-width:none}.legend::-webkit-scrollbar{display:none}
-.legend-item{display:flex;align-items:center;gap:4px;color:var(--muted);font-size:10px;white-space:nowrap}.legend-title{font-size:12px;font-weight:850;color:var(--ink);margin-right:2px;white-space:nowrap}
+.legend-item{display:flex;align-items:center;gap:4px;border:1px solid transparent;border-radius:6px;background:transparent;padding:4px 6px;font-family:inherit;color:var(--muted);font-size:10px;white-space:nowrap;cursor:pointer}.legend-item:hover{border-color:var(--line-strong);background:#fff;color:var(--ink)}.legend-item.active{border-color:var(--red);background:var(--red-soft);color:var(--red);font-weight:800}.legend-title{font-size:12px;font-weight:850;color:var(--ink);margin-right:2px;white-space:nowrap}
 .swatch{width:9px;height:9px;border-radius:2px}
 .group{position:relative;border:1px solid var(--line-strong);border-radius:9px;overflow:hidden;background:#fff;margin-top:14px;box-shadow:0 3px 14px rgba(25,20,17,.035)}
 .group:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--group-color,var(--red));z-index:4}
@@ -95,8 +94,8 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <div class="hero-copy">
       <div class="eyebrow">CLIENT VIEW · READ ONLY</div>
-      <h1>Connected Pack · Campaign Calendar</h1>
-      <div class="hero-sub">让每一瓶产品，都成为连接消费者数字体验的入口</div>
+      <h1>Connected Pack · SKU Calendar</h1>
+      <div class="hero-sub">让每一瓶产品，都成为连接消费者数字体验的入口。</div>
     </div>
     <img class="hero-double-bottle" src="assets/coke-bottle-reference.png" alt="" aria-hidden="true">
     <img class="hero-brand-logo" src="assets/coke-bar-logo-red-white.png" alt="可口可乐吧">
@@ -126,7 +125,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     <span id="status" class="status-text">正在读取团队数据…</span>
     <div class="guide">
       <div class="guide-panel"><span class="guide-title">时间轴</span><span class="guide-item"><i class="guide-swatch"></i>实色 · 已切码</span><span class="guide-item"><i class="guide-swatch pending"></i>虚色 · 待切计划</span><span class="guide-item"><i class="guide-swatch today"></i>今日</span></div>
-      <div class="guide-panel"><div class="routing-note"><span class="routing-note-item wx"><i class="routing-note-num">1</i><span><strong>微信扫码</strong>：微信 OCP 无品牌活动则指向 <strong>Honor Wall</strong></span></span><span class="routing-note-item ali"><i class="routing-note-num">2</i><span><strong>支付宝扫码</strong>：支付宝 OCP 无品牌活动则指向<strong>首页</strong></span></span></div></div>
+      <div class="guide-panel"><div class="routing-note"><span class="routing-note-item wx"><i class="routing-note-num">1</i><span><strong>微信扫码</strong>：微信 OCP 无品牌活动则指向 <strong>Honor Wall</strong></span></span><span class="routing-note-item ali"><i class="routing-note-num">2</i><span><strong>支付宝扫码</strong>：支付宝 OCP 无品牌活动则指向 <strong>TMALL</strong></span></span></div></div>
     </div>
     <div class="legend-row">
       <div id="legend" class="legend"></div>
@@ -138,10 +137,16 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
 (function(){
   'use strict';
   var PLATFORM_WECHAT='wechat',PLATFORM_ALIPAY='alipay';
-  var CALENDAR_VIEW_START=new Date(2026,0,1),CALENDAR_VIEW_END=new Date(2027,1,1),CALENDAR_VIEW_DAYS=Math.ceil((CALENDAR_VIEW_END-CALENDAR_VIEW_START)/864e5),CALENDAR_MONTH_COUNT=13;
+  function calendarWindow(now){
+    var anchor=now instanceof Date?new Date(now):new Date(),current=new Date(anchor.getFullYear(),anchor.getMonth(),1);
+    var start=new Date(current.getFullYear(),current.getMonth()-6,1),end=new Date(current.getFullYear(),current.getMonth()+6,1),months=[];
+    for(var cursor=new Date(start);cursor<end;cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1))months.push(new Date(cursor));
+    return{start:start,end:end,months:months,days:Math.ceil((end-start)/864e5)};
+  }
+  var CALENDAR_WINDOW=calendarWindow(new Date()),CALENDAR_VIEW_START=CALENDAR_WINDOW.start,CALENDAR_VIEW_END=CALENDAR_WINDOW.end,CALENDAR_VIEW_DAYS=CALENDAR_WINDOW.days,CALENDAR_MONTHS=CALENDAR_WINDOW.months,CALENDAR_MONTH_COUNT=CALENDAR_MONTHS.length;
   var data={recs:[],cuts:[],camps:[],savedAt:''};
   var dataScript=null;
-  var selectedBrand='',collapsedBrands={};
+  var selectedBrand='',selectedCampaign='',collapsedBrands={};
   var BRAND_DEFS=[
     {key:'Coke',label:'Coke',logo:'coke.png',color:'#F40009',aliases:['Coke']},
     {key:'Sprite',label:'Sprite',logo:'sprite.png',color:'#159447',aliases:['Sprite']},
@@ -249,6 +254,8 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
   }
   function color(code){
     var key=canonicalActivityCode(code);
+    var chosen=data.camps.find(function(item){return canonicalActivityCode(item.code||item.name)===key&&/^#[0-9A-Fa-f]{6}$/.test(item.color||'');});
+    if(chosen)return chosen.color;
     if(CAMPAIGN_COLORS[key])return CAMPAIGN_COLORS[key];
     var familyColor=campaignFamilyColor(key);if(familyColor)return familyColor;
     var fallback=['#C9A227','#4F8E86','#A06A9B','#6689B8','#D47B5B'],h=0;
@@ -290,7 +297,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     return out;
   }
   function filtered(){
-    var by=codeEvents(),q=$('q').value.trim().toLowerCase(),code=$('code').value;
+    var by=codeEvents(),q=$('q').value.trim().toLowerCase(),code=selectedCampaign||$('code').value;
     var srcs=Object.keys(by).filter(function(src){
       var r=sourceRec(src),y=prodYear(src),sg=segments(src,by);
       if(!r||!y||!sg.length)return false;
@@ -309,10 +316,10 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     return{srcs:srcs,by:by};
   }
   function exportSources(){
-    var by=codeEvents(),q=$('q').value.trim().toLowerCase(),code=$('code').value;
+    var by=codeEvents(),q=$('q').value.trim().toLowerCase(),code=selectedCampaign||$('code').value;
     var srcs=data.recs.filter(function(r){
       var src=String(r.utm_source||'').trim(),y=prodYear(src),events=by[src]||[];
-      if(!src||!y||!events.some(function(c){var d=parseDate(c.cut_date);return d&&d>=new Date(2025,0,1)&&d<CALENDAR_VIEW_END;}))return false;
+      if(!src||!y||!events.some(function(c){var d=parseDate(c.cut_date);return d&&d<CALENDAR_VIEW_END;}))return false;
       if(selectedBrand&&brandDef(r).key!==selectedBrand)return false;
       if(code&&!events.some(function(c){return c.code===code;}))return false;
       var hay=[src,r.brand,r.sku_info,r.flavor,r.sku,r.pkg].join(' ').toLowerCase();
@@ -336,7 +343,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
       var h=color(code).replace('#',''),r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16),mix=.55;
       return '#'+[r,g,b].map(function(v){return Math.round(v+(255-v)*mix).toString(16).padStart(2,'0');}).join('').toUpperCase();
     }
-    var months=[];for(var y=2025;y<=2026;y++)for(var m=0;m<12;m++)months.push(new Date(y,m,1));months.push(new Date(2027,0,1));
+    var months=calendarWindow(new Date()).months,totalColumns=4+months.length;
     var today=new Date();today.setHours(0,0,0,0);
     var usedCodes=new Set(),rows=[];
     f.srcs.forEach(function(src){
@@ -358,8 +365,8 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     var xml='<?xml version="1.0" encoding="UTF-8"?><?mso-application progid="Excel.Sheet"?>'
       +'<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">'
       +'<Styles><Style ss:ID="Default"><Font ss:FontName="微软雅黑" x:CharSet="134"/><Alignment ss:Vertical="Center"/></Style><Style ss:ID="D"><Font ss:FontName="微软雅黑" x:CharSet="134"/><Alignment ss:Vertical="Center" ss:WrapText="1"/></Style><Style ss:ID="H"><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#111111" ss:Pattern="Solid"/><Alignment ss:Horizontal="Center" ss:Vertical="Center"/></Style><Style ss:ID="S"><Font ss:FontName="微软雅黑" x:CharSet="134" ss:Bold="1" ss:Color="#F40009"/><Alignment ss:Vertical="Center"/></Style>'+codeStyles+'</Styles>'
-      +'<Worksheet ss:Name="Calendar 2025-2027"><Table ss:ExpandedColumnCount="29" ss:ExpandedRowCount="'+(rows.length+2)+'">'
-      +'<Column ss:Width="82"/><Column ss:Width="72"/><Column ss:Width="220"/><Column ss:Width="105"/>'+months.map(function(mm){return'<Column ss:Width="88"'+(mm.getFullYear()===2025?' ss:Hidden="1"':'')+'/>';}).join('')
+      +'<Worksheet ss:Name="Calendar 12M"><Table ss:ExpandedColumnCount="'+totalColumns+'" ss:ExpandedRowCount="'+(rows.length+2)+'">'
+      +'<Column ss:Width="82"/><Column ss:Width="72"/><Column ss:Width="220"/><Column ss:Width="105"/>'+months.map(function(){return'<Column ss:Width="88"/>';}).join('')
       +'<Row ss:Height="24">'+headers.map(function(h){return cell(h,'H');}).join('')+'</Row>';
     rows.forEach(function(vals){
       xml+='<Row ss:Height="34">'+cell(vals[0])+cell(vals[1])+cell(vals[2])+cell(vals[3],'S');
@@ -371,7 +378,8 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
       }
       xml+='</Row>';
     });
-    xml+='<Row><Cell ss:StyleID="D" ss:MergeAcross="28"><Data ss:Type="String">导出范围：当前网页筛选结果；时间线为 2025-01 至 2027-01，2025 年月份列默认隐藏，可在 Excel 中展开查看。</Data></Cell></Row>'
+    var rangeText=months[0].getFullYear()+'-'+String(months[0].getMonth()+1).padStart(2,'0')+' 至 '+months[months.length-1].getFullYear()+'-'+String(months[months.length-1].getMonth()+1).padStart(2,'0');
+    xml+='<Row><Cell ss:StyleID="D" ss:MergeAcross="'+(totalColumns-1)+'"><Data ss:Type="String">导出范围：当前网页筛选结果；时间线为 '+rangeText+'，月度色块仅展示微信路由。</Data></Cell></Row>'
       +'</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><FreezePanes/><FrozenNoSplit/><SplitHorizontal>1</SplitHorizontal><TopRowBottomPane>1</TopRowBottomPane><SplitVertical>4</SplitVertical><LeftColumnRightPane>4</LeftColumnRightPane></WorksheetOptions></Worksheet></Workbook>';
     var blob=new Blob(['\ufeff'+xml],{type:'application/vnd.ms-excel;charset=utf-8'}),a=document.createElement('a');
     a.href=URL.createObjectURL(blob);a.download='Label_Code_Campaign_Calendar_'+new Date().toISOString().slice(0,10)+'.xls';
@@ -386,20 +394,19 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     try{
       var wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('微信扫码核验表',{views:[{state:'frozen',xSplit:5,ySplit:2}]});
       wb.creator='UAD Connected Pack';wb.created=new Date();
-      var months=[];for(var y=2025;y<=2026;y++)for(var m=0;m<12;m++)months.push(new Date(y,m,1));months.push(new Date(2027,0,1));
+      var months=calendarWindow(new Date()).months,totalColumns=5+months.length;
       ws.columns=[
         {header:'产码时间',key:'date',width:13},{header:'品牌',key:'brand',width:12},
         {header:'SKU信息',key:'sku',width:34},{header:'UTM_SOURCE',key:'source',width:17},{header:'当前微信扫码应到',key:'currentWechat',width:24}
       ].concat(months.map(function(mm){return{header:mm.getFullYear()+'-'+String(mm.getMonth()+1).padStart(2,'0'),width:15};}));
-      ws.insertRow(1,['本表仅展示微信端的落地活动情况，支付宝端活动不在本表展示。']);ws.mergeCells(1,1,1,30);
+      ws.insertRow(1,['本表仅展示微信端的落地活动情况，支付宝端活动不在本表展示。']);ws.mergeCells(1,1,1,totalColumns);
       var notice=ws.getCell(1,1);notice.font={name:'微软雅黑',bold:true,size:12,color:{argb:'FF9A1A1F'}};notice.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF3D6'}};notice.alignment={vertical:'middle'};ws.getRow(1).height=24;
-      for(var hiddenMonth=0;hiddenMonth<12;hiddenMonth++)ws.getColumn(6+hiddenMonth).hidden=true;
       ws.getRow(2).height=23;ws.getRow(2).eachCell(function(cell){
         cell.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF111111'}};
         cell.font={bold:true,size:10,color:{argb:'FFFFFFFF'}};
         cell.alignment={horizontal:'center',vertical:'middle'};
       });
-      ws.autoFilter={from:'A2',to:'AC2'};
+      ws.autoFilter={from:'A2',to:'Q2'};
       var today=new Date();today.setHours(0,0,0,0);
       function fmt(d){return d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0');}
       function pale(code){
@@ -437,8 +444,9 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
           i=j+1;
         }
       });
-      var note=ws.addRow(['导出范围：当前网页筛选结果；月度色块仅展示微信路由，时间线固定为 2025-01 至 2027-01。']);
-      ws.mergeCells(note.number,1,note.number,30);note.font={italic:true,size:9,color:{argb:'FF6F6A65'}};
+      var rangeText=months[0].getFullYear()+'-'+String(months[0].getMonth()+1).padStart(2,'0')+' 至 '+months[months.length-1].getFullYear()+'-'+String(months[months.length-1].getMonth()+1).padStart(2,'0');
+      var note=ws.addRow(['导出范围：当前网页筛选结果；月度色块仅展示微信路由，时间线为 '+rangeText+'。']);
+      ws.mergeCells(note.number,1,note.number,totalColumns);note.font={italic:true,size:9,color:{argb:'FF6F6A65'}};
       ws.eachRow(function(row){
         row.eachCell({includeEmpty:true},function(cell){
           cell.font=Object.assign({name:'微软雅黑'},cell.font||{});
@@ -454,7 +462,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
   }
   function monthHeader(){
     var s='<div class="gantt-head"><div class="label label-head">SKU 信息</div><div class="track month-track">';
-    for(var i=0;i<CALENDAR_MONTH_COUNT;i++)s+='<span class="month" style="left:'+(i*100/CALENDAR_MONTH_COUNT)+'%;width:'+(100/CALENDAR_MONTH_COUNT)+'%">'+(i===12?'2027·1月':(i+1)+'月')+'</span>';
+    CALENDAR_MONTHS.forEach(function(monthDate,i){s+='<span class="month" style="left:'+(i*100/CALENDAR_MONTH_COUNT)+'%;width:'+(100/CALENDAR_MONTH_COUNT)+'%">'+monthDate.getFullYear()+'·'+(monthDate.getMonth()+1)+'月</span>';});
     var now=new Date(),midnight=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     if(midnight>=CALENDAR_VIEW_START&&midnight<CALENDAR_VIEW_END){var day=Math.ceil((midnight-CALENDAR_VIEW_START)/864e5);s+='<i class="today-line" style="left:'+(day/CALENDAR_VIEW_DAYS*100)+'%"></i>';}
     return s+'</div></div>';
@@ -465,8 +473,8 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     var allBy=codeEvents(),allSources=Object.keys(allBy).filter(function(src){return sourceRec(src)&&prodYear(src)&&segments(src,allBy).length;});
     var allCodes=new Set();allSources.forEach(function(src){segments(src,allBy).forEach(function(x){allCodes.add(canonicalActivityCode(x.code));});});
     $('m-sku').textContent=allSources.length;$('m-code').textContent=Array.from(allCodes).filter(function(code){return code!==HONOR_WALL_CODE&&!aliHome(code);}).length;
-    $('legend').innerHTML='<span class="legend-title">Campaign 色标</span>'+Array.from(codes).sort().map(function(c){return '<span class="legend-item"><i class="swatch" style="background:'+color(c)+'"></i>'+esc(c)+'</span>';}).join('');
-    $('clear-filter').disabled=!selectedBrand&&!$('q').value.trim()&&!$('code').value;
+    $('legend').innerHTML='<span class="legend-title">Campaign 色标</span>'+Array.from(codes).sort().map(function(c){return '<button type="button" class="legend-item'+(selectedCampaign===c?' active':'')+'" data-campaign="'+esc(c)+'" onclick="toggleCampaignFilter(\''+esc(c)+'\')"><i class="swatch" style="background:'+color(c)+'"></i>'+esc(c)+'</button>';}).join('');
+    $('clear-filter').disabled=!selectedBrand&&!selectedCampaign&&!$('q').value.trim()&&!$('code').value;
     Array.prototype.forEach.call($('brand-nav').querySelectorAll('.brand-chip'),function(el){el.classList.toggle('active',el.dataset.brand===selectedBrand);});
     var html='';
     var presentBrands=[];
@@ -495,6 +503,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     });
   }
   window.toggleClientBrand=function(brand){collapsedBrands[brand]=!collapsedBrands[brand];render();};
+  window.toggleCampaignFilter=function(code){selectedCampaign=selectedCampaign===code?'':code;$('code').value=selectedCampaign;render();};
   function moveTip(e){var t=$('tip');if(!t)return;t.style.left=Math.min(e.clientX+12,window.innerWidth-220)+'px';t.style.top=Math.min(e.clientY+12,window.innerHeight-90)+'px';}
   function buildFilters(){
     var codes=Array.from(new Set(data.cuts.map(function(c){return c.code;}).filter(Boolean))).sort();
@@ -513,6 +522,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
   }
   function resetFilters(){
     selectedBrand='';
+    selectedCampaign='';
     $('q').value='';
     $('code').value='';
     collapsedBrands={};
@@ -535,7 +545,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
       data=normalizeActivityData(Object.assign({recs:[],cuts:[],camps:[],savedAt:''},window.__UAD_CALENDAR__));
       $('status').textContent='已载入客户发布版 · 只读';
       buildFilters();
-      var published=new Date(data.savedAt);$('m-date').textContent=isNaN(published.getTime())?'已发布':(published.getFullYear()+'-'+String(published.getMonth()+1).padStart(2,'0')+'-'+String(published.getDate()).padStart(2,'0'));
+      var cutDates=data.cuts.map(function(c){return date(c.cut_date);}).filter(Boolean).sort(function(a,b){return a-b;}),published=cutDates.length?cutDates[cutDates.length-1]:new Date(data.savedAt);$('m-date').textContent=isNaN(published.getTime())?'已发布':(published.getFullYear()+'-'+String(published.getMonth()+1).padStart(2,'0')+'-'+String(published.getDate()).padStart(2,'0'));
       render();
       return;
     }
@@ -545,7 +555,8 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     $('m-date').textContent='加载失败';
     render();
   }
-  ['q','code'].forEach(function(id){$(id).addEventListener(id==='q'?'input':'change',render);});
+  $('q').addEventListener('input',render);
+  $('code').addEventListener('change',function(){selectedCampaign=$('code').value;render();});
   $('clear-filter').onclick=function(){resetFilters();render();};
   $('refresh').onclick=function(){resetFilters();load();};
   $('export').onclick=exportExcel;
