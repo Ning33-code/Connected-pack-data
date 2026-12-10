@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Connected Pack · Client Report</title>
+  <style>
+    :root{--red:#f40009;--ink:#152237;--muted:#717b88;--line:#e7e8e6;--paper:#fff;--wash:#f4f3f1}
+    *{box-sizing:border-box}html,body{height:100%;margin:0}body{overflow:hidden;background:var(--wash);color:var(--ink);font-family:"Aptos","Microsoft YaHei UI","PingFang SC",sans-serif}
+    .shell{height:100%;display:grid;grid-template-rows:64px minmax(0,1fr);border-top:3px solid var(--red)}
+    header{display:grid;grid-template-columns:280px minmax(0,1fr) auto;align-items:stretch;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);box-shadow:0 5px 18px rgba(26,34,43,.06);position:relative;z-index:2}
+    .brand{display:flex;align-items:center;gap:13px;padding:0 25px;border-right:1px solid #eff0ee;font-weight:900;letter-spacing:-.02em;white-space:nowrap}
+    .mark{width:38px;height:38px;border:2px solid var(--red);border-radius:8px;display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px;flex:none}.mark i{background:var(--red);border-radius:2px}.mark i:last-child{background:transparent}
+    .brand small{display:block;margin-top:2px;color:#9a9c9b;font-size:9px;letter-spacing:.14em;font-weight:800;text-transform:uppercase}
+    nav{display:flex;align-items:stretch;gap:2px;padding-left:14px}nav button{position:relative;min-width:165px;border:0;background:transparent;padding:0 22px;color:#72777d;font:800 13px inherit;cursor:pointer}nav button:hover{color:var(--ink);background:#faf9f8}nav button.active{color:var(--ink)}nav button.active:after{content:"";position:absolute;left:19px;right:19px;bottom:0;height:3px;background:var(--red)}
+    .client{display:flex;align-items:center;gap:9px;padding:0 24px;color:#9a9c9b;font-size:10px;font-weight:800;letter-spacing:.06em;white-space:nowrap}.client b{color:#b30a20;border:1px solid #f0c9cf;border-radius:99px;padding:5px 10px;background:#fff7f8}
+    main{min-height:0;padding:10px 12px 12px;background:radial-gradient(circle at 0 10%,#fff5df 0,transparent 25%),radial-gradient(circle at 100% 80%,#eaf2fc 0,transparent 30%),var(--wash)}
+    .frame-shell{height:100%;overflow:hidden;background:#fff;border:1px solid #ecebe8;border-radius:14px;box-shadow:0 14px 44px rgba(33,38,43,.08)}iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+    @media(max-width:900px){header{grid-template-columns:auto minmax(0,1fr)}.brand{padding:0 14px}.brand>span:last-child,.client{display:none}nav{padding-left:0;overflow-x:auto}nav button{min-width:126px;padding:0 12px;font-size:11px}main{padding:6px}.frame-shell{border-radius:9px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>汇报视角<small>Connected Pack Report</small></span></div>
+      <nav aria-label="汇报页面">
+        <button type="button" data-view="campaign">Campaign Calendar</button>
+        <button type="button" data-view="sku">SKU Calendar</button>
+        <button type="button" data-view="traffic">Traffic Dashboard</button>
+      </nav>
+      <div class="client"><span>READ ONLY</span><b>CLIENT VIEW</b></div>
+    </header>
+    <main><div class="frame-shell"><iframe id="report-frame" title="Connected Pack 客户汇报" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></main>
+  </div>
+  <script>
+    (function(){
+      var version='20261210e';
+      var pages={
+        campaign:'../campaign/?embedded=1&client=1&v='+version,
+        sku:'../calendar/?embedded=1&client=1&v='+version,
+        traffic:'../index.html?client=1&v='+version
+      };
+      var frame=document.getElementById('report-frame');
+      function open(view,push){
+        if(!pages[view])view='campaign';
+        document.querySelectorAll('[data-view]').forEach(function(button){button.classList.toggle('active',button.dataset.view===view);});
+        if(frame.dataset.view!==view){frame.dataset.view=view;frame.src=pages[view];}
+        if(push)history.replaceState(null,'','?view='+encodeURIComponent(view));
+      }
+      document.querySelectorAll('[data-view]').forEach(function(button){button.addEventListener('click',function(){open(button.dataset.view,true);});});
+      open(new URLSearchParams(location.search).get('view')||'campaign',false);
+    })();
+  </script>
+</body>
+</html>

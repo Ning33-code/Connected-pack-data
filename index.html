@@ -668,7 +668,7 @@ function getSortedActs(acts, table){
 }
 const L=k=>(state&&state.labels&&state.labels[k]!==undefined)?state.labels[k]:DEFAULT_LABELS[k];
 const curP=()=>state.periods[state.cur];
-const BACT=()=>state.activities.filter(a=>a.type!=='utc');
+const BACT=()=>state.activities.filter(a=>a.type!=='utc'&&a.code!=='2612PCNY');
 const UACT=()=>state.activities.filter(a=>a.type==='utc');
 const num=v=>(v===null||v===undefined||v==='')?null:(isNaN(+v)?null:+v);
 const RED='#EF242C',GOLD='#E69A37',GRY='#B9C0C8';

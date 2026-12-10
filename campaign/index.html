@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+  <title>Connected Pack Campaign Calendar · Preview</title>
+  <style>
+    :root { --red:#d90b25; --ink:#1e2732; --muted:#7e8793; --line:#e9edf1; --paper:#fff; --bg:#f6f7f9; --navy:#30445d; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:radial-gradient(circle at 0 28%,#fff5da 0,transparent 25%),radial-gradient(circle at 100% 54%,#eaf2fd 0,transparent 27%),var(--bg); font-family:"Aptos","Microsoft YaHei UI","PingFang SC",sans-serif; font-size:14px; }
+    button,select { font:inherit; }
+    button { cursor:pointer; }
+    .topbar { height:63px; background:#fff; border-bottom:1px solid #e8edf1; display:flex; align-items:stretch; gap:0; position:sticky; top:0; z-index:10; box-shadow:0 2px 9px #1524380a; }
+    .workspace { width:285px; padding:0 25px; display:flex; justify-content:space-between; align-items:center; font-weight:800; font-size:16px; white-space:nowrap; border-right:1px solid #eff1f3; }
+    .workspace span:last-child { color:#aeb8c2; font-size:19px; font-weight:400; }
+    .nav { display:flex; align-items:stretch; min-width:0; }
+    .nav a { color:#8a96a3; text-decoration:none; padding:0 15px; display:flex; align-items:center; white-space:nowrap; }
+    .nav a.active { color:#293a50; font-weight:700; border-bottom:3px solid #31455d; background:#fbfcfd; }
+    .nav a:hover { color:var(--red); }
+    .topright { margin-left:auto; padding-right:24px; display:flex; align-items:center; gap:13px; color:#9ba5af; font-size:11px; white-space:nowrap; }
+    .topright b { color:#c61b2c; letter-spacing:.1em; font-size:12px; }
+    main { max-width:1540px; margin:0 auto; padding:12px 18px 34px; }
+    .hero { min-height:124px; background:#090909; border-radius:12px 12px 0 0; display:flex; align-items:center; gap:18px; padding:21px 28px; color:#fff; overflow:hidden; position:relative; }
+    .hero:after { content:""; position:absolute; right:-55px; top:-82px; width:250px; height:250px; border:38px solid rgba(244,0,9,.23); border-radius:50%; }
+    .hero-mark { width:36px; height:36px; border:2px solid #f40009; border-radius:6px; display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:6px; flex:none; position:relative; z-index:3; }
+    .hero-mark i { background:#f40009; border-radius:1px; } .hero-mark i:last-child { background:transparent; }
+    .hero-copy { min-width:0; position:relative; z-index:3; }
+    .hero .eyebrow { font-size:11px; letter-spacing:1.45px; color:#ff6a70; font-weight:850; margin-bottom:6px; }
+    .hero h1 { font-size:29px; line-height:1.12; margin:0; letter-spacing:-.45px; font-weight:900; }
+    .hero-sub { font-size:13px; color:#d2cdca; margin-top:8px; }
+    .hero-brand-logo { position:absolute; right:24px; top:18px; width:175px; height:auto; object-fit:contain; z-index:3; }
+    .hero-bottle { position:absolute; right:17.5%; bottom:-17px; height:158px; width:auto; z-index:2; opacity:.96; pointer-events:none; }
+    .uad-credit { position:absolute; right:22px; bottom:14px; z-index:3; color:#fff; border:1px solid rgba(255,255,255,.72); border-radius:99px; padding:5px 12px; font-size:10px; font-weight:800; letter-spacing:.65px; background:rgba(0,0,0,.28); }
+    .summary-panel { background:#fff; border-radius:0 0 12px 12px; box-shadow:0 7px 28px rgba(31,25,20,.06); padding:9px 12px 12px; }
+    .data-line { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:0 1px 8px; color:#7d8792; font-size:10px; }
+    .data-line strong { color:#263444; } .data-line .spacer { margin-left:auto; }
+    .refresh-btn { height:32px; border:1px solid #d80d29; border-radius:7px; background:#fff; color:#c20d26; padding:0 12px; font-size:11px; font-weight:800; }
+    .refresh-btn:hover { background:#fff1f3; } .refresh-btn:disabled { opacity:.55; cursor:wait; }
+    .source-pill { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border-radius:99px; background:#fff4e8; color:#9a5c13; font-weight:800; }
+    .source-pill.live { background:#eaf7f0; color:#24704d; }
+    .card { background:var(--paper); border-radius:12px; box-shadow:0 6px 22px #2534480b; border:1px solid #eef1f3; }
+    .kpis { margin:0; display:grid; grid-template-columns:1.6fr repeat(6,minmax(0,1fr)); border:1px solid var(--line); overflow:hidden; }
+    .kpi-label { min-width:0; padding:9px 13px; display:flex; align-items:baseline; gap:8px; font-weight:800; font-size:11px; border-right:1px solid var(--line); white-space:nowrap; }
+    .kpi-label small { display:inline; font-weight:400; color:#9aa3ab; font-size:9px; }
+    .kpi { min-width:0; padding:8px 11px; display:flex; align-items:baseline; justify-content:space-between; gap:7px; border:0; border-left:1px solid var(--line); border-radius:0; background:#fff; color:#909aa3; white-space:nowrap; font:inherit; font-size:10px; text-align:left; cursor:pointer; }
+    .kpi:hover { background:#faf7f3; }
+    .kpi.active { background:#fff2f2; box-shadow:inset 0 -3px 0 var(--red); color:#7d1823; }
+    .kpi strong { display:block; font-size:22px; line-height:1; color:#263444; }
+    .kpi[data-color="green"] strong { color:#258c65; } .kpi[data-color="blue"] strong { color:#3b80b5; } .kpi[data-color="gray"] strong { color:#6d7781; }
+    .brand-nav { margin-top:9px; padding:9px 10px 8px; border:1px solid var(--line); border-radius:9px; background:#faf9f7; box-shadow:none; }
+    .brand-nav h2 { margin:0 0 7px; font-size:12px; }
+    .brand-cards { display:grid; grid-template-columns:repeat(14,minmax(58px,1fr)); gap:clamp(5px,.55vw,10px); min-width:980px; overflow-x:auto; scrollbar-width:thin; }
+    .brand-card { width:74px; height:78px; justify-self:center; border:1px solid transparent; background:#fff; border-radius:9px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; color:#7e8793; font-size:9px; font-weight:750; transition:.16s ease; }
+    .brand-card:hover { transform:translateY(-1px); border-color:#d1cbc5; }
+    .brand-card.active { border-color:var(--brand-color,#f40009); box-shadow:inset 0 0 0 1px var(--brand-color,#f40009); color:#1e2732; }
+    .brand-card .logo { width:40px; height:40px; display:flex; align-items:center; justify-content:center; }
+    .brand-card .logo img { width:40px; height:40px; object-fit:contain; }
+    .brand-card[data-brand="SmartWater"] .logo img { transform:scale(1.45); }
+    .brand-card[data-brand="ChunTea"] .logo img { transform:scale(1.1); }
+    .brand-card.all .logo { font-size:16px; font-weight:900; letter-spacing:.04em; }
+    .brand-card b { font-size:9px; }
+    .brand-card small { font-size:9px; color:#9ba4ae; font-weight:700; }
+    .panel { margin-top:10px; overflow:hidden; }
+    .panel-head { min-height:52px; display:flex; align-items:center; gap:10px; padding:9px 14px; border-bottom:1px solid var(--line); }
+    .bar { width:8px; height:18px; border-radius:7px; background:linear-gradient(#ffc121,#e6202b); }
+    .panel-head h2 { font-size:16px; margin:0; }
+    .count { color:#8c97a2; font-size:12px; }
+    .toggle { margin-left:auto; background:#f7f8fa; border-radius:8px; padding:3px; display:flex; }
+    .toggle button { border:0; color:#8d97a1; background:transparent; padding:8px 12px; border-radius:7px; font-size:11px; }
+    .toggle button.active { background:#fff; box-shadow:0 1px 6px #1d304020; color:#c6283a; font-weight:750; }
+    .table-scroll,.timeline-scroll { overflow:auto; }
+    table { width:100%; border-collapse:collapse; min-width:1040px; }
+    th { background:#f8f9fa; color:#7d8792; text-align:left; font-size:10px; letter-spacing:.055em; font-weight:750; padding:13px 12px; white-space:nowrap; }
+    td { border-top:1px solid #edf0f2; padding:10px 12px; vertical-align:middle; white-space:nowrap; font-size:12px; }
+    tbody tr { transition:background .15s; cursor:default; } tbody tr:hover { background:#fff9f4; }
+    .campaign { display:flex; align-items:center; gap:10px; min-width:275px; }
+    .badge { width:58px; height:31px; flex:none; border-radius:8px; display:flex; align-items:center; justify-content:center; background:var(--brand,#be0928); color:white; font-size:10px; font-weight:850; letter-spacing:.02em; box-shadow:inset 0 -7px 12px #00000010; }
+    .campaign-logo { width:86px; height:46px; flex:none; border:1px solid #eef0f2; border-radius:8px; display:flex; align-items:center; justify-content:center; background:#f3f5f7; overflow:hidden; }
+    .campaign-logo img { width:100%; height:100%; object-fit:cover; }
+    .campaign-art { width:86px; height:46px; flex:none; border:1px solid #e4e8ec; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#f4f6f8; color:#8793a0; font-size:10px; font-weight:700; line-height:1.3; text-align:center; }
+    .campaign-art img { width:100%; height:100%; object-fit:cover; display:block; }
+    .campaign-art.reference { background-image:url('calendar-reference.png'); background-size:2406px 672px; background-repeat:no-repeat; }
+    .campaign b { display:block; max-width:300px; overflow:hidden; text-overflow:ellipsis; font-size:12px; }
+    .campaign small { display:block; color:#a4abb3; margin-top:3px; font-size:10px; }
+    .pill { display:inline-block; background:#f1f3f6; border-radius:6px; padding:5px 8px; font-weight:700; font-size:11px; }
+    .pill.brand-pill { background:color-mix(in srgb,var(--brand) 9%,white); color:var(--brand); }
+    .section-row td { background:#eaf0f5; border-top:8px solid #fff; padding:0; color:#33465a; font-weight:800; font-size:13px; cursor:default; }
+    .section-row:first-child td { border-top:0; }
+    .section-row.utc td { background:#fff0f2; }
+    .section-row.loyalty td { background:#fff7e6; }
+    .section-row .section-count { color:#758699; font-size:11px; margin-left:4px; }
+    tbody tr.section-row:hover td { background:#eaf0f5; }
+    tbody tr.section-row.utc:hover td { background:#fff0f2; }
+    tbody tr.section-row.loyalty:hover td { background:#fff7e6; }
+    .section-heading { width:100%; min-height:54px; display:flex; align-items:center; gap:10px; padding:10px 16px; border:0; background:transparent; color:inherit; text-align:left; cursor:pointer; }
+    .section-heading:hover { filter:brightness(.985); }
+    .section-arrow { width:18px; color:#718191; font-size:10px; transition:transform .16s; }
+    .section-heading.open .section-arrow { transform:rotate(90deg); }
+    .section-heading img { width:34px; height:34px; object-fit:contain; }
+    .section-heading .brand-name { font-size:16px; color:#24384a; }
+    .section-heading small { color:#8b99a7; font-size:11px; font-weight:700; }
+    .status { display:inline-flex; align-items:center; gap:5px; border-radius:30px; padding:4px 8px; font-size:10px; font-weight:750; }
+    .status:before { content:""; width:6px; height:6px; border-radius:50%; background:currentColor; }
+    .status.active { color:#268d66; background:#e9f8f1; } .status.future { color:#4089c0; background:#eaf4fc; } .status.ended { color:#8c949e; background:#f0f1f3; }
+    .platform { display:inline-flex; align-items:center; gap:5px; padding:4px 8px; border-radius:20px; font-size:10px; font-weight:800; white-space:nowrap; }
+    .platform-icon { width:16px; height:16px; display:grid; place-items:center; flex:none; }
+    .platform-icon svg { display:block; width:16px; height:16px; }
+    .platform-icon.ali { border-radius:4px; background:#1677ff; color:#fff; font-size:10px; font-weight:900; }
+    .platform.wechat { color:#079b53; background:#e9f8ef; }
+    .platform.alipay { color:#1685cf; background:#e9f4fc; }
+    .empty { text-align:center; color:#8c96a0; padding:35px; }
+    .foot { padding:13px 16px; border-top:1px solid var(--line); color:#98a1aa; font-size:11px; display:flex; justify-content:space-between; }
+    .timeline { min-width:1400px; }
+    .timeline-head { display:grid; grid-template-columns:390px repeat(15,minmax(55px,1fr)); background:#f8f9fa; color:#798592; font-size:11px; font-weight:750; border-bottom:1px solid var(--line); }
+    .timeline-head span { padding:15px 5px; text-align:center; }
+    .timeline-head span:first-child { text-align:left; padding-left:20px; }
+    .timeline-section { background:#eaf0f5; border-top:8px solid #fff; padding:0; font-weight:850; font-size:14px; color:#24384a; display:flex; align-items:center; flex-wrap:wrap; gap:8px; min-height:54px; }
+    .timeline-section.utc { background:#fff0f2; }
+    .timeline-section.loyalty { background:#fff7e6; }
+    .timeline-section:first-of-type { border-top:0; }
+    .timeline-section small { color:#8b99a7; font-size:11px; }
+    .timeline-event { display:grid; grid-template-columns:390px minmax(0,1fr); min-height:88px; border-top:1px solid var(--line); cursor:default; }
+    .timeline-event:hover { background:#fffaf6; }
+    .timeline-info { min-width:0; display:flex; align-items:center; gap:13px; padding:12px 16px; border-right:1px solid var(--line); border-left:5px solid var(--brand); }
+    .timeline-copy { min-width:0; }
+    .timeline-copy strong { display:block; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .timeline-meta { display:flex; align-items:center; gap:6px; margin-top:7px; white-space:nowrap; }
+    .timeline-meta small { color:#8e9aa6; font-size:10px; overflow:hidden; text-overflow:ellipsis; }
+    .timeline-track { position:relative; background:repeating-linear-gradient(90deg,transparent 0,transparent calc(100% / 15 - 1px),#edf0f2 calc(100% / 15 - 1px),#edf0f2 calc(100% / 15)); }
+    .event { position:absolute; top:24px; height:40px; border-radius:7px; background:var(--brand); color:#fff; min-width:5px; box-shadow:0 2px 5px #1c344420; overflow:hidden; display:flex; align-items:center; padding:0 11px; font-size:11px; font-weight:800; white-space:nowrap; }
+    .event span { overflow:hidden; text-overflow:ellipsis; }
+    .event.ended,.event.future { background:repeating-linear-gradient(125deg,var(--brand),var(--brand) 9px,color-mix(in srgb,var(--brand) 76%,white) 9px,color-mix(in srgb,var(--brand) 76%,white) 16px); }
+    .event.always { background:repeating-linear-gradient(115deg,var(--brand),var(--brand) 9px,color-mix(in srgb,var(--brand) 72%,white) 9px,color-mix(in srgb,var(--brand) 72%,white) 14px); }
+    .overlay { position:fixed; inset:0; background:#1626386b; z-index:20; display:none; justify-content:flex-end; }
+    .overlay.open { display:flex; }
+    .drawer { width:min(440px,100vw); background:#fff; height:100%; padding:25px; box-shadow:-10px 0 40px #1626382b; overflow:auto; }
+    .drawer .close { float:right; border:0; background:#f2f3f5; width:32px; height:32px; border-radius:8px; }
+    .drawer h3 { font-size:22px; line-height:1.35; margin:23px 0 8px; }
+    .drawer .id { color:#939ca6; font-size:12px; }
+    .detail-grid { border-top:1px solid var(--line); margin-top:25px; }
+    .detail-grid div { display:flex; justify-content:space-between; gap:18px; padding:14px 0; border-bottom:1px solid var(--line); font-size:12px; }
+    .detail-grid span { color:#8a96a0; } .detail-grid b { text-align:right; }
+    .drawer-note { margin-top:25px; padding:14px; border-radius:10px; background:#fff7ea; color:#8d6741; line-height:1.65; font-size:11px; }
+    body.embedded { background:#f4f5f3; }
+    body.embedded .topbar { display:none; }
+    body.embedded main { max-width:none; padding:10px 12px 28px; }
+    body.embedded .hero { border-radius:12px 12px 0 0; }
+    body.client .refresh-btn { display:none; }
+    @media(max-width:850px) { .workspace{width:auto;padding:0 14px;font-size:12px}.nav a{padding:0 9px;font-size:11px}.nav a:not(.active){display:none}.topright{display:none}main{padding:8px}.hero{min-height:118px;padding:18px}.hero h1{font-size:22px}.hero-brand-logo{width:130px}.hero-bottle{right:24%;height:135px}.uad-credit{display:none}.kpis{grid-template-columns:repeat(2,1fr)}.kpi-label{grid-column:1/-1}.brand-cards{min-width:980px}.panel-head h2{font-size:13px}.data-line .spacer{display:none}.refresh-btn{width:100%} }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="workspace">Connected Pack Hub <span>⌄</span></div>
+    <nav class="nav" aria-label="主导航">
+      <a class="active" href="#">▦ &nbsp; Campaign Calendar</a>
+      <a href="https://crmhub.cyxsh.top/" title="返回现有 Hub">▥ &nbsp; Campaign Data</a>
+      <a href="https://crmhub.cyxsh.top/" title="返回现有 Hub">◴ &nbsp; Campaign Dashboard</a>
+    </nav>
+    <div class="topright"><span>● 独立预览</span><b>UNIQUEAD</b></div>
+  </header>
+  <main>
+    <section class="hero"><span class="hero-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="hero-copy"><div class="eyebrow">CLIENT REPORT · READ ONLY</div><h1>Connected Pack · Campaign Calendar</h1><div class="hero-sub">让每一瓶产品，都成为连接消费者数字体验的入口。</div></div><img class="hero-bottle" src="../assets/coke-bottle-reference.png" alt="" aria-hidden="true"><img class="hero-brand-logo" src="../assets/ocp-logo-white.png" alt="可口可乐吧"><span class="uad-credit">By UAD</span></section>
+    <section class="summary-panel">
+      <div class="data-line"><span class="source-pill" id="sourceMode">本地核对快照</span><span>数据截至 <strong id="dataThrough">—</strong></span><span>腾讯文档最近修改 <strong id="sourceUpdatedAt">—</strong></span><span>本页最近读取 <strong id="fetchedAt">—</strong></span><span class="spacer"></span><button class="refresh-btn" id="refreshScorecard" type="button">从腾讯文档刷新</button></div>
+      <section class="kpis" id="kpis"></section>
+      <section class="brand-nav"><h2>按品牌快速查看</h2><div class="brand-cards" id="brandCards" aria-label="按品牌筛选活动"></div></section>
+    </section>
+    <section class="card panel"><div class="panel-head"><span class="bar"></span><h2>Campaign Calendar</h2><span class="count" id="count"></span><div class="toggle"><button id="ganttBtn" class="active">年度排期</button><button id="listBtn">活动列表</button></div></div><div id="content"></div><div class="foot"><span id="footCount"></span></div></section>
+  </main>
+    <script src="scorecard-snapshot.js"></script>
+  <script>
+    const scorecardCacheKey='uad_scorecard_snapshot_v1';
+    let scorecardMeta=window.__UAD_SCORECARD_SNAPSHOT__||{campaigns:[]};
+    try{const cached=JSON.parse(localStorage.getItem(scorecardCacheKey)||'null');if(cached&&Array.isArray(cached.campaigns)&&String(cached.fetchedAt||'')>String(scorecardMeta.fetchedAt||''))scorecardMeta=cached}catch(error){}
+    let records=Array.isArray(scorecardMeta.campaigns)?scorecardMeta.campaigns:[];
+    const colors={Portfolio:'#cb0b25',CCTM:'#d30b22',Coke:'#d30b22',Sprite:'#15a163',Fanta:'#f47818',Schweppes:'#e7ad26',MM:'#ef7419',Qoo:'#f1ad11',COSTA:'#7a1e38',Chunyue:'#6e4299',YG:'#f3a01d',Smart:'#4c982e',SmartWater:'#2f7fba',IceDew:'#76bee0',ChunTea:'#92754a'};
+    const brandNames={Portfolio:'Portfolio',CCTM:'Coke',Coke:'Coke',Sprite:'Sprite',Fanta:'Fanta',Schweppes:'Schweppes',MM:'Minute Maid',Qoo:'Qoo',COSTA:'Costa',Chunyue:'Chun Yue',YG:'YG',Smart:'醒目',SmartWater:'smartwater',IceDew:'IceDew',ChunTea:'淳茶舍'};
+    const brandLogos={CCTM:'coke.png',Coke:'coke.png',Sprite:'sprite.png',Fanta:'fanta.png',Schweppes:'schweppes.png',MM:'minute-maid.png',Qoo:'qoo.png',COSTA:'costa.png',Chunyue:'chun-yue.png',YG:'yg.png',Smart:'smart.png',SmartWater:'smartwater.png',IceDew:'icedew.png',ChunTea:'chun-tea.png'};
+    const filterBrands=[
+      {key:'Coke',label:'Coke',logo:'coke.png',color:'#F40009',matches:['CCTM','Coke']},
+      {key:'Sprite',label:'Sprite',logo:'sprite.png',color:'#159447',matches:['Sprite']},
+      {key:'Fanta',label:'Fanta',logo:'fanta.png',color:'#F28A18',matches:['Fanta']},
+      {key:'Schweppes',label:'Schweppes',logo:'schweppes.png',color:'#E7AD26',matches:['Schweppes']},
+      {key:'MM',label:'Minute Maid',logo:'minute-maid.png',color:'#F2A52B',matches:['MM','Minute Maid']},
+      {key:'Qoo',label:'Qoo',logo:'qoo.png',color:'#63C8EA',matches:['Qoo']},
+      {key:'COSTA',label:'Costa',logo:'costa.png',color:'#7A1E38',matches:['COSTA','Costa']},
+      {key:'Chunyue',label:'Chun Yue',logo:'chun-yue.png',color:'#5A2B82',matches:['Chunyue','Chun Yue']},
+      {key:'YG',label:'YG',logo:'yg.png',color:'#F3A01D',matches:['YG']},
+      {key:'Smart',label:'醒目',logo:'smart.png',color:'#4C982E',matches:['Smart','醒目']},
+      {key:'SmartWater',label:'smartwater',logo:'smartwater.png',color:'#2F7FBA',matches:['SmartWater','smartwater']},
+      {key:'IceDew',label:'IceDew',logo:'icedew.png',color:'#76BEE0',matches:['IceDew','Icedew']},
+      {key:'ChunTea',label:'淳茶舍',logo:'chun-tea.png',color:'#92754A',matches:['ChunTea','淳茶舍','Chun Tea']}
+    ];
+    const brandAsset='../assets/brands/';
+    const portfolioLogo='../assets/brands/coke.png';
+    const typeNames={UTC:'盖内码 · UTC',Brand:'瓶身码 Campaign',Loyalty:'常驻活动 · Always On'};
+    const typeOrder=['UTC','Brand','Loyalty'];
+    const today=new Date(); today.setHours(0,0,0,0);
+    const date=x=>new Date(x+'T00:00:00');
+    const status=r=>date(r.start)>today?'即将开始':r.end!=='Always-On'&&date(r.end)<today?'已结束':'进行中';
+    const statusClass=s=>s==='进行中'?'active':s==='即将开始'?'future':'ended';
+    const fmt=x=>x==='Always-On'?x:x.slice(5).replace('-','/','')+'/'+x.slice(0,4);
+    const formatNumber=x=>x==null||x===''?'—':new Intl.NumberFormat('zh-CN').format(Number(x));
+    const formatTime=x=>{if(!x)return'—';const d=new Date(x);return Number.isNaN(d.getTime())?'—':new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).format(d)};
+    const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    let view='gantt', selectedBrand='', selectedKpi='', collapsedGroups={};
+    const brandOrder=['Portfolio','CCTM','Coke','Sprite','Fanta','Schweppes','MM','Qoo','COSTA','Chunyue','YG','Smart','SmartWater','IceDew','ChunTea'];
+    function campaignBannerUrl(r){const id=String(r&&r.id||'').trim();return id&&id!=='2612PCNY'?'../assets/campaigns/'+encodeURIComponent(id)+'.png':''}
+    function campaignArt(r){const src=campaignBannerUrl(r);return src?`<span class="campaign-art" role="img" aria-label="${escapeHTML(r.name)}活动图"><img src="${escapeHTML(src)}" width="86" height="46" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${escapeHTML(r.name)}活动图" onerror="this.closest('.campaign-art').classList.add('missing');this.remove()"></span>`:`<span class="campaign-art missing" aria-label="${escapeHTML(r.name)}活动图待补">活动图<br>待补</span>`}
+    function filterBrandMatches(record,key){const def=filterBrands.find(b=>b.key===key);return Boolean(def&&def.matches.includes(record.brand));}
+    function renderBrands(){const cards=[{key:'',label:'ALL',color:'#F40009'},...filterBrands];document.getElementById('brandCards').innerHTML=cards.map(b=>{const count=b.key?records.filter(r=>filterBrandMatches(r,b.key)).length:records.length;const logo=b.key?`<img src="${brandAsset+b.logo}" alt="${b.label} Logo">`:'ALL';return `<button class="brand-card ${b.key?'':'all'} ${selectedBrand===b.key?'active':''}" data-brand="${b.key}" style="--brand-color:${b.color}" aria-pressed="${selectedBrand===b.key}"><span class="logo">${logo}</span><b>${b.key?b.label:'查看全部'}</b><small>${b.key?count+' 个活动':count}</small></button>`}).join('');document.querySelectorAll('[data-brand]').forEach(el=>el.addEventListener('click',()=>{const next=el.dataset.brand;selectedBrand=selectedBrand===next?'':next;collapsedGroups={};renderBrands();render()}))}
+    const alwaysOnIds=new Set(['202412HonorWall','2607TMALLOCP']);
+    const honorWallGradient='linear-gradient(90deg,#FE969A 0%,#FDB8B1 22%,#F7A45A 42%,#FDDBB3 58%,#ECF0C0 78%,#D6FBBF 100%)';
+    const tmallGradient='linear-gradient(90deg,#E60016 0%,#F7A4AA 25%,#FCFCFD 50%,#EAF3FC 75%,#D6EAFB 100%)';
+    const campaignPaint=r=>r.id==='2607TMALLOCP'?tmallGradient:(alwaysOnIds.has(r.id)?honorWallGradient:(colors[r.brand]||'#8a817a'));
+    const kpiMatch=(r,key)=>!key||key==='all'||key==='active'&&status(r)==='进行中'||key==='future'&&status(r)==='即将开始'||key==='ended'&&status(r)==='已结束'||key==='wechat'&&r.platform==='微信'||key==='alipay'&&r.platform==='支付宝';
+    const filtered=()=>{let items=records.filter(r=>!selectedBrand||filterBrandMatches(r,selectedBrand));if(selectedBrand)items=[...new Map([...items,...records.filter(r=>alwaysOnIds.has(r.id))].map(r=>[r.id,r])).values()];return items.filter(r=>kpiMatch(r,selectedKpi))};
+    const groupOf=r=>r.type==='UTC'?'UTC':alwaysOnIds.has(r.id)?'Loyalty':'Brand';
+    const sections=items=>typeOrder.map(type=>({type,items:items.filter(r=>groupOf(r)===type).sort((a,b)=>type==='Brand'?(brandOrder.indexOf(a.brand)-brandOrder.indexOf(b.brand))||(date(a.start)-date(b.start)):date(a.start)-date(b.start))})).filter(g=>g.items.length);
+    const brandGroups=items=>brandOrder.map(brand=>({brand,items:items.filter(r=>r.brand===brand)})).filter(g=>g.items.length);
+    const logoSrc=r=>r.brand==='Portfolio'?portfolioLogo:brandAsset+brandLogos[r.brand];
+    const brandLogo=brand=>brand==='Portfolio'?portfolioLogo:brandAsset+brandLogos[brand];
+    const platformIcon=platform=>platform==='微信'?'<i class="platform-icon wx"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#07C160"/><path fill="#fff" d="M10.1 6.2c-3.2 0-5.8 2-5.8 4.5 0 1.4.8 2.7 2.2 3.5l-.5 1.6 1.9-.9c.7.2 1.4.3 2.2.3h.5a4.8 4.8 0 0 1-.2-1.4c0-2.6 2.5-4.8 5.7-5.1-1-1.5-3.2-2.5-6-2.5Z"/><path fill="#fff" d="M19.8 13.8c0-2.1-2.2-3.8-4.8-3.8s-4.8 1.7-4.8 3.8 2.2 3.8 4.8 3.8c.7 0 1.3-.1 1.9-.3l1.6.8-.4-1.4c1.1-.7 1.7-1.7 1.7-2.9Z"/></svg></i>':'<i class="platform-icon ali">支</i>';
+    const platformTag=r=>`<span class="platform ${r.platform==='微信'?'wechat':'alipay'}">${platformIcon(r.platform)}${r.platform}</span>`;
+    const portfolioHeadings={UTC:'Portfolio UTC',Brand:'Portfolio campaign',Loyalty:'Portfolio 常驻活动'};
+    const groupKey=(type,brand)=>`${type}::${brand}`;
+    const sectionHeading=(type,group)=>{const key=groupKey(type,group.brand),open=!collapsedGroups[key];return `<button type="button" class="section-heading ${open?'open':''}" data-group="${escapeHTML(key)}" aria-expanded="${open}"><span class="section-arrow">▶</span>${group.brand==='Portfolio'?`<span class="brand-name">${portfolioHeadings[type]}</span>`:`<img src="${brandLogo(group.brand)}" alt="${brandNames[group.brand]} Logo"><span class="brand-name">${brandNames[group.brand]}</span>`}<small>${group.items.length} 个活动</small></button>`};
+    function renderKpis(){const all=records, items=[['2026 Connected Pack Snapshot','点击数字筛选',null,null],['全部活动',all.length,'','all'],['进行中',all.filter(r=>status(r)==='进行中').length,'green','active'],['即将开始',all.filter(r=>status(r)==='即将开始').length,'blue','future'],['已结束',all.filter(r=>status(r)==='已结束').length,'gray','ended'],['微信平台',all.filter(r=>r.platform==='微信').length,'green','wechat'],['支付宝平台',all.filter(r=>r.platform==='支付宝').length,'blue','alipay']];document.getElementById('kpis').innerHTML=items.map((x,i)=>i===0?`<div class="kpi-label">${x[0]}<small>${x[1]}</small></div>`:`<button type="button" class="kpi ${selectedKpi===x[3]||!selectedKpi&&x[3]==='all'?'active':''}" data-color="${x[2]}" data-kpi="${x[3]}" aria-pressed="${selectedKpi===x[3]||!selectedKpi&&x[3]==='all'}"><span>${x[0]}</span><strong>${x[1]}</strong></button>`).join('');document.querySelectorAll('[data-kpi]').forEach(el=>el.addEventListener('click',()=>{const key=el.dataset.kpi;selectedKpi=key==='all'||selectedKpi===key?'':key;collapsedGroups={};renderKpis();render()}))}
+    function row(r){const s=status(r);return `<tr><td><div class="campaign">${campaignArt(r)}<span><b title="${escapeHTML(r.name)}">${escapeHTML(r.name)}</b><small>${escapeHTML(r.id)} · ${brandNames[r.brand]||r.brand}</small></span></div></td><td>${platformTag(r)}</td><td>${fmt(r.start)} → ${fmt(r.end)}</td><td><span class="status ${statusClass(s)}">${s}</span></td><td>${escapeHTML(r.contact||'—')}</td></tr>`}
+    function list(items){const groups=sections(items);const body=groups.map(g=>brandGroups(g.items).map(bg=>{const key=groupKey(g.type,bg.brand),rows=collapsedGroups[key]?'':bg.items.map(row).join('');return `<tr class="section-row ${g.type.toLowerCase()}"><td colspan="5">${sectionHeading(g.type,bg)}</td></tr>${rows}`}).join('')).join('');return `<div class="table-scroll"><table><thead><tr><th>CAMPAIGN</th><th>参与环境</th><th>活动周期</th><th>当前状态</th><th>CONTACT</th></tr></thead><tbody>${body}</tbody></table></div>`}
+    const rangeStart=date('2026-01-01'),rangeEnd=date('2027-04-01'),rangeMs=rangeEnd-rangeStart;
+    function timelineEvent(r){const a=Math.max(0,Math.min(100,(date(r.start)-rangeStart)/rangeMs*100));const end=r.end==='Always-On'?rangeEnd:date(r.end);const b=Math.max(a,Math.min(100,(end-rangeStart)/rangeMs*100));const s=status(r);return `<div class="timeline-event" style="--brand:${colors[r.brand]||'#8a817a'}"><div class="timeline-info">${campaignArt(r)}<div class="timeline-copy"><strong title="${escapeHTML(r.name)}">${escapeHTML(r.name)}</strong><div class="timeline-meta"><small>${escapeHTML(r.id)} · ${brandNames[r.brand]||r.brand}</small>${platformTag(r)}<span class="status ${statusClass(s)}">${s}</span></div></div></div><div class="timeline-track"><div class="event ${statusClass(s)} ${r.end==='Always-On'?'always':''}" style="left:${a}%;width:${Math.max(1,b-a)}%;background:${campaignPaint(r)}" title="${escapeHTML(r.name)} · ${fmt(r.start)} → ${fmt(r.end)}"><span>${escapeHTML(r.name)}</span></div></div></div>`}
+    function timeline(items){let months=[];for(let y=2026;y<=2027;y++)for(let m=1;m<=12;m++)if((y===2026)||(y===2027&&m<=3))months.push(`${y}年${m}月`);const groups=sections(items);const body=groups.map(g=>brandGroups(g.items).map(bg=>{const key=groupKey(g.type,bg.brand),events=collapsedGroups[key]?'':bg.items.map(timelineEvent).join('');return `<div class="timeline-section ${g.type.toLowerCase()}">${sectionHeading(g.type,bg)}</div>${events}`}).join('')).join('');return `<div class="timeline-scroll"><div class="timeline"><div class="timeline-head"><span>品牌 / 活动 / 状态</span>${months.map(m=>`<span>${m.replace('2026年','').replace('2027年','27/')}</span>`).join('')}</div>${body}</div></div>`}
+    function render(){const items=filtered();document.getElementById('count').textContent=`${items.length} / ${records.length} 个活动`;document.getElementById('footCount').textContent=`显示 ${items.length} / ${records.length} 个 Campaign`;document.getElementById('content').innerHTML=items.length?(view==='list'?list(items):timeline(items)):'<div class="empty">当前品牌没有收录活动</div>';document.querySelectorAll('[data-group]').forEach(el=>el.addEventListener('click',()=>{const key=el.dataset.group;collapsedGroups[key]=!collapsedGroups[key];render()}))}
+    function renderSourceMeta(mode){
+      document.getElementById('dataThrough').textContent=scorecardMeta.dataThrough||'—';
+      document.getElementById('sourceUpdatedAt').textContent=formatTime(scorecardMeta.sourceUpdatedAt);
+      document.getElementById('fetchedAt').textContent=formatTime(scorecardMeta.fetchedAt);
+      const pill=document.getElementById('sourceMode');
+      pill.textContent=mode==='live'?'腾讯文档已刷新 · Banner '+Number(scorecardMeta.bannerCount||0):'本地核对快照';
+      pill.classList.toggle('live',mode==='live');
+    }
+    async function refreshScorecard(){
+      const button=document.getElementById('refreshScorecard');
+      const pill=document.getElementById('sourceMode');
+      button.disabled=true;button.textContent='正在读取…';
+      try{
+        const base=String(window.UAD_API_BASE||'').replace(/\/$/,'');
+        const token=sessionStorage.getItem('uad_cloudbase_session')||'';
+        const response=await fetch(base+'/api/scorecard?refresh=1',{headers:token?{Authorization:'Bearer '+token}:{},cache:'no-store'});
+        if(!response.ok)throw new Error('HTTP '+response.status);
+        const next=await response.json();
+        if(!Array.isArray(next.campaigns))throw new Error('数据格式不正确');
+        scorecardMeta=next;records=next.campaigns;selectedBrand='';selectedKpi='';collapsedGroups={};
+        try{localStorage.setItem(scorecardCacheKey,JSON.stringify(next))}catch(error){}
+        renderSourceMeta('live');renderKpis();renderBrands();render();
+      }catch(error){
+        pill.textContent='刷新失败 · 仍用本地快照';pill.classList.remove('live');
+        console.warn('Scorecard refresh failed',error);
+      }finally{button.disabled=false;button.textContent='从腾讯文档刷新';}
+    }
+    document.getElementById('ganttBtn').addEventListener('click',()=>{view='gantt';document.getElementById('ganttBtn').classList.add('active');document.getElementById('listBtn').classList.remove('active');render()});
+    document.getElementById('listBtn').addEventListener('click',()=>{view='list';document.getElementById('listBtn').classList.add('active');document.getElementById('ganttBtn').classList.remove('active');render()});
+    document.getElementById('refreshScorecard').addEventListener('click',refreshScorecard);
+    const pageParams=new URLSearchParams(location.search);
+    if(pageParams.get('embedded')==='1')document.body.classList.add('embedded');
+    if(pageParams.get('client')==='1')document.body.classList.add('client');
+    renderSourceMeta('snapshot');
+    if(pageParams.get('client')==='1')document.getElementById('sourceMode').textContent='客户发布版';
+    renderKpis();renderBrands();render();
+  </script>
+</body>
+</html>
