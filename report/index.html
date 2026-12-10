@@ -15,7 +15,7 @@
     nav{display:flex;align-items:stretch;gap:2px;padding-left:14px}nav button{position:relative;min-width:165px;border:0;background:transparent;padding:0 22px;color:#72777d;font:800 13px inherit;cursor:pointer}nav button:hover{color:var(--ink);background:#faf9f8}nav button.active{color:var(--ink)}nav button.active:after{content:"";position:absolute;left:19px;right:19px;bottom:0;height:3px;background:var(--red)}
     .client{display:flex;align-items:center;gap:9px;padding:0 24px;color:#9a9c9b;font-size:10px;font-weight:800;letter-spacing:.06em;white-space:nowrap}.client b{color:#b30a20;border:1px solid #f0c9cf;border-radius:99px;padding:5px 10px;background:#fff7f8}
     main{min-height:0;padding:10px 12px 12px;background:radial-gradient(circle at 0 10%,#fff5df 0,transparent 25%),radial-gradient(circle at 100% 80%,#eaf2fc 0,transparent 30%),var(--wash)}
-    .frame-shell{height:100%;overflow:hidden;background:#fff;border:1px solid #ecebe8;border-radius:14px;box-shadow:0 14px 44px rgba(33,38,43,.08)}iframe{display:block;width:100%;height:100%;border:0;background:#fff}
+    .frame-shell{height:100%;overflow:hidden;background:#fff;border:1px solid #ecebe8;border-radius:14px;box-shadow:0 14px 44px rgba(33,38,43,.08);position:relative}iframe{display:none;width:100%;height:100%;border:0;background:#fff}iframe.active{display:block}
     @media(max-width:900px){header{grid-template-columns:auto minmax(0,1fr)}.brand{padding:0 14px}.brand>span:last-child,.client{display:none}nav{padding-left:0;overflow-x:auto}nav button{min-width:126px;padding:0 12px;font-size:11px}main{padding:6px}.frame-shell{border-radius:9px}}
   </style>
 </head>
@@ -30,24 +30,37 @@
       </nav>
       <div class="client"><span>READ ONLY</span><b>CLIENT VIEW</b></div>
     </header>
-    <main><div class="frame-shell"><iframe id="report-frame" title="Connected Pack 客户汇报" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></main>
+    <main><div class="frame-shell" id="frame-shell"></div></main>
   </div>
   <script>
     (function(){
-      var version='20261210f';
+      var version='20261210g';
       var pages={
         campaign:'../campaign/?embedded=1&client=1&v='+version,
         sku:'../calendar/?embedded=1&client=1&v='+version,
         traffic:'../index.html?client=1&v='+version
       };
-      var frame=document.getElementById('report-frame');
+      var shell=document.getElementById('frame-shell');
+      var frames={};
+      function getFrame(view){
+        if(frames[view])return frames[view];
+        var frame=document.createElement('iframe');
+        frame.title=pages[view].indexOf('/campaign/')>=0?'Campaign Calendar':pages[view].indexOf('/calendar/')>=0?'SKU Calendar':'Traffic Dashboard';
+        frame.referrerPolicy='strict-origin-when-cross-origin';
+        frame.dataset.reportView=view;
+        frame.src=pages[view];
+        shell.appendChild(frame);
+        frames[view]=frame;
+        return frame;
+      }
       function open(view,push){
         if(!pages[view])view='campaign';
-        document.querySelectorAll('[data-view]').forEach(function(button){button.classList.toggle('active',button.dataset.view===view);});
-        if(frame.dataset.view!==view){frame.dataset.view=view;frame.src=pages[view];}
+        document.querySelectorAll('nav [data-view]').forEach(function(button){button.classList.toggle('active',button.dataset.view===view);});
+        Object.keys(frames).forEach(function(key){frames[key].classList.toggle('active',key===view);});
+        getFrame(view).classList.add('active');
         if(push)history.replaceState(null,'','?view='+encodeURIComponent(view));
       }
-      document.querySelectorAll('[data-view]').forEach(function(button){button.addEventListener('click',function(){open(button.dataset.view,true);});});
+      document.querySelectorAll('nav [data-view]').forEach(function(button){button.addEventListener('click',function(){open(button.dataset.view,true);});});
       open(new URLSearchParams(location.search).get('view')||'campaign',false);
     })();
   </script>

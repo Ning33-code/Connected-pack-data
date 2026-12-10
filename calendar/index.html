@@ -80,6 +80,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
 .seg{position:absolute;top:5px;height:24px;border-radius:3px;padding:0 6px;display:flex;align-items:center;font-size:10px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default;color:#302B27;min-width:2px}
 .seg.pending{opacity:.58;border:1px dashed rgba(65,57,50,.38);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.52) 0,rgba(255,255,255,.52) 6px,rgba(255,255,255,.08) 6px,rgba(255,255,255,.08) 12px)}
 .seg.alipay{top:33px;height:24px;border-radius:3px;color:#fff;font-size:9px;font-weight:850}
+.track.single-platform .seg.alipay{top:5px}
 .today-line{position:absolute;top:0;bottom:0;width:2px;background:rgba(244,0,9,.62);z-index:3;pointer-events:none}
 .empty{padding:50px 20px;text-align:center;color:var(--hint)}.empty b{display:block;color:var(--ink);font-size:14px;margin-bottom:5px}
 .tooltip{position:fixed;z-index:20;background:#111;color:#fff;border-radius:7px;padding:10px 12px;font-size:12px;line-height:1.7;box-shadow:0 8px 28px rgba(0,0,0,.2);pointer-events:none}
@@ -511,8 +512,7 @@ h1{font-size:29px;line-height:1.12;letter-spacing:-.45px}.hero-sub{font-size:13p
     $('code').innerHTML='<option value="">全部活动</option>'+codes.map(function(x){return '<option>'+esc(x)+'</option>';}).join('');
     var by=codeEvents(),totalSources=Object.keys(by).filter(function(src){return sourceRec(src)&&prodYear(src)&&segments(src,by).length;});
     var counts={};totalSources.forEach(function(src){var key=brandDef(sourceRec(src)).key;counts[key]=(counts[key]||0)+1;});
-    var nav='<button class="brand-chip active" type="button" data-brand="" style="--brand-color:#F40009"><span style="font-size:16px;font-weight:900">ALL</span><span>查看全部</span><span>'+totalSources.length+'</span></button>';
-    nav+=BRAND_DEFS.map(function(b){
+    var nav=BRAND_DEFS.map(function(b){
       var visual=b.logo?'<img src="assets/brands/'+esc(b.logo)+'" alt="">':'<span>'+esc(b.label.slice(0,3))+'</span>';
       return '<button class="brand-chip'+(b.logo?'':' text-logo')+'" type="button" data-brand="'+esc(b.key)+'" style="--brand-color:'+b.color+'">'+visual+'<span>'+esc(b.label)+'</span><span class="brand-count">'+(counts[b.key]||0)+' SKU</span></button>';
     }).join('');

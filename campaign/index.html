@@ -58,7 +58,6 @@
     .brand-card .logo img { width:40px; height:40px; object-fit:contain; }
     .brand-card[data-brand="SmartWater"] .logo img { transform:scale(1.45); }
     .brand-card[data-brand="ChunTea"] .logo img { transform:scale(1.1); }
-    .brand-card.all .logo { font-size:16px; font-weight:900; letter-spacing:.04em; }
     .brand-card b { font-size:9px; }
     .brand-card small { font-size:9px; color:#9ba4ae; font-weight:700; }
     .panel { margin-top:10px; overflow:hidden; }
@@ -211,7 +210,7 @@
     function campaignBannerUrl(r){const id=String(r&&r.id||'').trim();return id&&id!=='2612PCNY'?'../assets/campaigns/'+encodeURIComponent(id)+'.png':''}
     function campaignArt(r){const src=campaignBannerUrl(r);return src?`<span class="campaign-art" role="img" aria-label="${escapeHTML(r.name)}活动图"><img src="${escapeHTML(src)}" width="86" height="46" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${escapeHTML(r.name)}活动图" onerror="this.closest('.campaign-art').classList.add('missing');this.remove()"></span>`:`<span class="campaign-art missing" aria-label="${escapeHTML(r.name)}活动图待补">活动图<br>待补</span>`}
     function filterBrandMatches(record,key){const def=filterBrands.find(b=>b.key===key);return Boolean(def&&def.matches.includes(record.brand));}
-    function renderBrands(){const cards=[{key:'',label:'ALL',color:'#F40009'},...filterBrands];document.getElementById('brandCards').innerHTML=cards.map(b=>{const count=b.key?records.filter(r=>filterBrandMatches(r,b.key)).length:records.length;const logo=b.key?`<img src="${brandAsset+b.logo}" alt="${b.label} Logo">`:'ALL';return `<button class="brand-card ${b.key?'':'all'} ${selectedBrand===b.key?'active':''}" data-brand="${b.key}" style="--brand-color:${b.color}" aria-pressed="${selectedBrand===b.key}"><span class="logo">${logo}</span><b>${b.key?b.label:'查看全部'}</b><small>${b.key?count+' 个活动':count}</small></button>`}).join('');document.querySelectorAll('[data-brand]').forEach(el=>el.addEventListener('click',()=>{const next=el.dataset.brand;selectedBrand=selectedBrand===next?'':next;collapsedGroups={};renderBrands();render()}))}
+    function renderBrands(){document.getElementById('brandCards').innerHTML=filterBrands.map(b=>{const count=records.filter(r=>filterBrandMatches(r,b.key)).length;return `<button class="brand-card ${selectedBrand===b.key?'active':''}" data-brand="${b.key}" style="--brand-color:${b.color}" aria-pressed="${selectedBrand===b.key}"><span class="logo"><img src="${brandAsset+b.logo}" alt="${b.label} Logo"></span><b>${b.label}</b><small>${count} 个活动</small></button>`}).join('');document.querySelectorAll('[data-brand]').forEach(el=>el.addEventListener('click',()=>{const next=el.dataset.brand;selectedBrand=selectedBrand===next?'':next;collapsedGroups={};renderBrands();render()}))}
     const alwaysOnIds=new Set(['202412HonorWall','2607TMALLOCP']);
     const honorWallGradient='linear-gradient(90deg,#FE969A 0%,#FDB8B1 22%,#F7A45A 42%,#FDDBB3 58%,#ECF0C0 78%,#D6FBBF 100%)';
     const tmallGradient='linear-gradient(90deg,#E60016 0%,#F7A4AA 25%,#FCFCFD 50%,#EAF3FC 75%,#D6EAFB 100%)';

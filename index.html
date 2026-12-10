@@ -608,7 +608,8 @@ function ensureModel(s){
   if(s.cur==null||s.cur>=s.periods.length)s.cur=0;
   if(!Array.isArray(s.mau))s.mau=[];
   if(!Array.isArray(s.transition)||!s.transition.length)s.transition=TRANSITION_SEED.map(b=>({...b}));
-  s.transition.forEach(b=>{b.report=b.report?1:0;b.chart=b.chart?1:0;['sku','connected','toggle','volume','connectedVolume'].forEach(k=>{if(b[k]==null)b[k]=0;});});
+  const transitionSeedById=Object.fromEntries(TRANSITION_SEED.map(b=>[b.id,b]));
+  s.transition.forEach(b=>{const seed=transitionSeedById[b.id];if(!b.logo&&seed&&seed.logo)b.logo=seed.logo;b.report=b.report?1:0;b.chart=b.chart?1:0;['sku','connected','toggle','volume','connectedVolume'].forEach(k=>{if(b[k]==null)b[k]=0;});});
   if(s.transitionNote==null)s.transitionNote='2026年8月 · SKU% / Volume% · 汇报口径';
   return s;
 }
